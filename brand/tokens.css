@@ -1,0 +1,29 @@
+/* Jostujoo · design tokens · identity v3 (Lalehzar) */
+:root {
+  /* three inks */
+  --jj-ink: #15120F;        /* Morakkab · مرکب: letters and pictures */
+  --jj-paper: #EFE6D2;      /* Kaghaz · کاغذ: the ground */
+  --jj-red: #E5301C;        /* Lalehzar · لاله‌زار: the Dot, and the wordmark's vowel marks */
+
+  /* type */
+  --jj-fa-display: 'Amiri', 'Times New Roman', serif;                 /* Persian headlines and film titles, 700 */
+  --jj-fa-text: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;          /* Persian text, 400 / 500 / 700 */
+  --jj-fa-verse: 'Noto Nastaliq Urdu', 'Amiri', serif;                /* verse only */
+  --jj-latin: 'Archivo', 'Helvetica Neue', Arial, sans-serif;         /* English: 800 at 66% width for headlines, 400 text, 600 tracked captions */
+
+  /* space: 1 dot = short side of the format / 40 */
+  --jj-dot: 27px;                         /* for a 1080 px short side; set per format */
+  --jj-space-1: calc(var(--jj-dot) * 1);  /* clear space, the Dot to the word */
+  --jj-space-2: calc(var(--jj-dot) * 2);  /* heading to text */
+  --jj-space-3: calc(var(--jj-dot) * 3);  /* page margin, column gutter */
+  --jj-space-5: calc(var(--jj-dot) * 5);  /* between parts of a page */
+  --jj-space-8: calc(var(--jj-dot) * 8);  /* between chapters */
+}
+
+/* grounds: set --bg, --ink and --dot, the roles the logo files and pictures are drawn with */
+.jj-paper { --bg: var(--jj-paper); --ink: var(--jj-ink); --dot: var(--jj-red); background: var(--bg); color: var(--ink); }
+.jj-ink { --bg: var(--jj-ink); --ink: var(--jj-paper); --dot: var(--jj-red); background: var(--bg); color: var(--ink); }
+.jj-red { --bg: var(--jj-red); --ink: var(--jj-ink); --dot: var(--jj-paper); background: var(--bg); color: var(--ink); }   /* inside the Dot */
+
+/* the Dot */
+.jj-dot { display: inline-block; width: 1em; height: 1em; background: var(--dot); transform: rotate(45deg) scale(.7071); }
