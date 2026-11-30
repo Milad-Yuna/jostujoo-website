@@ -37,6 +37,8 @@ brand/
   frames/               the colour frames (made for this guide; they stand in until the first films exist)
   art/                  the same frames in the poster treatment: name.png for paper and red grounds,
                         name-paper.png for ink grounds, raw-name.jpg small colour copies used in the bible
+  social/               Instagram, YouTube and X templates: templates.cjs (the designs), render.cjs, and
+                        export/ (25 upload-ready files: avatars, posts, stories, covers, banner, thumbnails, header)
   source/               generators: build_logo.py, treat.py, build_bible.py and the bible's parts in bible/
   archive/v1 · v2       the earlier identities
 ```
@@ -55,10 +57,12 @@ python3 build_bible.py ../brand-bible.html
 To add a frame: put the JPEG in `frames/`, add a line to `FRAMES` in `source/treat.py`, and, if it is used with a
 dot in the bible, its point of interest to `POINTS` in `source/build_bible.py`.
 
+To make a new social post: copy an entry in `social/templates.cjs`, change its words and frame, then run
+`node brand/social/render.cjs` (needs Playwright).
+
 All fonts are under the SIL Open Font License, which allows modification and use in a logo.
 
 ## Not done yet
 
 - The website's films: the ten works on the site are sample frames and its reel is cut from stills.
-- Export-ready Instagram and YouTube templates (the bible shows the designs as live mock-ups).
 - `hello@jostujoo.studio`, the domain and the `@jostujoo` handle are placeholders that need registering.
