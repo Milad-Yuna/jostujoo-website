@@ -37,6 +37,7 @@ brand/
   frames/               the colour frames (made for this guide; they stand in until the first films exist)
   art/                  the same frames in the poster treatment: name.png for paper and red grounds,
                         name-paper.png for ink grounds, raw-name.jpg small colour copies used in the bible
+  pdf/                  the bible as PDF, in Persian and in English (made by source/make_pdf.cjs)
   social/               Instagram, YouTube and X templates: templates.cjs (the designs), render.cjs, and
                         export/ (25 upload-ready files: avatars, posts, stories, covers, banner, thumbnails, header)
   source/               generators: build_logo.py, treat.py, build_bible.py and the bible's parts in bible/
