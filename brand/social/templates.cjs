@@ -105,9 +105,9 @@ add('youtube/banner.jpg', { w: 2560, h: 1440 }, 'ink',
   mark('lockup', 'left:38.5cqw;width:23cqw;top:23.4cqw'));
 
 add('youtube/thumbnail-film.jpg', { w: 1280, h: 720 }, 'ink',
-  frame('singer', 'ink', [0, 0, 100, W169]) + dotOn('singer', [0, 0, 100, W169], [50, 50], 6) +
-  fa('صدا', 'left:50cqw;right:6cqw;top:7cqw;font-size:17cqw;text-align:right') +
-  la('The Voice · Music video', 'left:50cqw;right:6cqw;top:33cqw;font-size:4.6cqw;text-align:right'));
+  frame('singer', 'ink', [0, 0, 100, W169]) +                                     // the Dot is the title's full stop, clear of her face
+  fa(`صدا${stop}`, 'left:50cqw;right:6cqw;top:7cqw;font-size:17cqw;text-align:right') +
+  la('The Voice · Music video', 'left:40cqw;right:6cqw;top:33cqw;font-size:4.2cqw;text-align:right'));
 
 add('youtube/thumbnail-making-of.jpg', { w: 1280, h: 720 }, 'paper',
   frame('tea', 'paper', [0, 0, 56.25, W169]) +
