@@ -28,4 +28,4 @@ export const REEL = {
   shots: ['road', 'woman', 'singer', 'pomegranate', 'falconer', 'man', 'bazaar', 'tea', 'cinema', 'eye'],
 };
 
-export const HOME_WORKS = ['road', 'woman', 'cinema', 'falconer', 'bazaar'];   // shown on the home page; the first is the large one
+export const HOME_WORKS = ['road', 'woman', 'cinema', 'falconer', 'bazaar', 'singer'];   // the work list on the home page

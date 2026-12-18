@@ -57,8 +57,9 @@ function header(c) {
 function footer(c) {
   const { t, href } = c;
   return `<footer class="site-foot"><div class="wrap">
+  <div class="foot-big">${mark('lockup', 'Jostujoo · جستجو')}</div>
   <div class="foot-top">
-    <div class="foot-mark">${mark('lockup', 'Jostujoo · جستجو')}<p>${t('استودیوی فیلم هوش مصنوعی', 'AI film studio')}</p></div>
+    <p>${t('استودیوی فیلم هوش مصنوعی', 'AI film studio')}</p>
     <ul>${['home', ...P.NAV].map((p) => `<li><a href="${href(p)}">${p === 'home' ? t('خانه', 'Home') : t(...P.NAMES[p])}</a></li>`).join('')}</ul>
     <p class="mail lat">${P.EMAIL}</p>
   </div>
@@ -78,7 +79,10 @@ function player(c) {
 function render(mode, lang, page) {
   const c = ctxFor(mode, lang, page);
   const title = c.t(...P.TITLES[page]); const desc = c.t(...P.DESC[page]);
-  const body = `<a class="skip" href="#main">${c.t('پرش به محتوا', 'Skip to content')}</a>` + header(c) + `<main id="main">${P[page](c)}</main>` + footer(c) + player(c);
+  // The home page opens with the logo sting, once per visit and never for someone who asked for less motion.
+  const STING = page === 'home' ? '(function(){var s=1;try{s=!sessionStorage.getItem("sting");sessionStorage.setItem("sting","1")}catch(e){}if(s&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-on")})();' : '';
+  const sting = page === 'home' ? `<div class="sting" aria-hidden="true">${mark('lockup')}</div>` : '';
+  const body = sting + `<a class="skip" href="#main">${c.t('پرش به محتوا', 'Skip to content')}</a>` + header(c) + `<main id="main">${P[page](c)}</main>` + footer(c) + player(c);
   const alt = page === 'lost' ? '<meta name="robots" content="noindex">'
     : `<link rel="canonical" href="${SITE_URL}${urlOf(lang, page)}">` + LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE_URL}${urlOf(l, page)}">`).join('') +
       `<link rel="alternate" hreflang="x-default" href="${SITE_URL}${urlOf('en', page)}">`;
@@ -91,11 +95,11 @@ function render(mode, lang, page) {
     const follow = lang === 'en' && page !== 'lost'
       ? `<script>try{var l=localStorage.getItem("lang");if(l==="fa"||(!l&&/^fa/i.test(navigator.language||"")))location.replace("${c.href(page, 'fa')}")}catch(e){}</script>` : '';
     return `<!doctype html>\n<html lang="${lang}" dir="${dir}" class="no-js"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${title}</title>${follow}${meta}${alt}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${title}</title>${follow}${STING ? `<script>${STING}</script>` : ''}${meta}${alt}
 <link rel="icon" href="${c.asset('favicon.svg')}" type="image/svg+xml">${fonts}<link rel="stylesheet" href="${c.asset('assets/site.css')}"></head>
 <body>${body}<script src="${c.asset('assets/site.js')}" defer></script></body></html>\n`;
   }
-  const setRoot = `<script>document.documentElement.lang="${lang}";document.documentElement.dir="${dir}";document.documentElement.classList.add("no-js")</script>`;
+  const setRoot = `<script>document.documentElement.lang="${lang}";document.documentElement.dir="${dir}";document.documentElement.classList.add("no-js");${STING}</script>`;
   const favicon = `<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(FAVICON.trim())}">`;
   const inner = `${meta}${favicon}${fonts}<style>${CSS}</style>${setRoot}${body}<script>${JS}</script>`;
   if (fileOf(mode, lang, page) === 'index.html') {     // review link entry page: the host adds the document shell
