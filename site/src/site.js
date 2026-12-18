@@ -1,10 +1,20 @@
-/* Jostujoo · the reel, the work tiles, the player, the form and the travelling Dot. No dependencies. */
+/* Jostujoo · the reel, the header, the work player, the form. No dependencies. */
 (() => {
   const root = document.documentElement;
   root.classList.remove('no-js');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const rtl = root.dir === 'rtl';
+
+  /* ---- the header is clear over the top of the page and turns to dark glass once you scroll ---- */
+  const head = document.querySelector('.site-head');
+  if (head) {
+    const set = () => head.classList.toggle('solid', scrollY > 24);
+    addEventListener('scroll', set, { passive: true }); set();
+  }
+
+  /* ---- language: remember the one the visitor picks ---- */
+  document.querySelectorAll('a[data-lang]').forEach((a) => a.addEventListener('click', () => {
+    try { localStorage.setItem('lang', a.dataset.lang); } catch (e) { /* private window: the link still works */ }
+  }));
 
   /* ---- the reel: plays by itself, muted, as soon as the page opens ---- */
   const reel = document.querySelector('[data-reel]');
@@ -42,11 +52,18 @@
     }
   }
 
-  /* ---- work tiles: on touch screens there is no pointer, so the tile in the middle of the screen turns to colour ---- */
-  const tiles = [...document.querySelectorAll('.tile')];
-  if (tiles.length && !fine && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('on', e.isIntersecting)), { rootMargin: '-38% 0px -38% 0px' });
-    tiles.forEach((t) => io.observe(t));
+  /* ---- things rise into place the first time they come on screen ---- */
+  const rise = [...document.querySelectorAll('.band .eyebrow, .band .display, .band .lede, .band .row, .head-row, .make > div, .tile, .verse, .verse-en, .promises li, .name-mark, .split > *')]
+    .filter((el) => !el.closest('.page-head') || el.closest('.split'));
+  if (rise.length && !reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    rise.forEach((el) => {
+      el.setAttribute('data-rv', '');
+      const sibs = el.parentElement.matches('.make, .tiles, .promises') ? [...el.parentElement.children].indexOf(el) % 3 : 0;
+      if (sibs) el.style.setProperty('--rv-d', sibs * .08 + 's');
+      io.observe(el);
+    });
+    root.classList.add('rv');
   }
 
   /* ---- the player: a film when there is one, otherwise the frame ---- */
@@ -79,54 +96,4 @@
       if (r.ok) { form.reset(); show('sent'); } else show('error');
     } catch (err) { show('error'); }
   });
-
-  /* ---- the Dot ----
-     One red diamond lives on the page. In order of priority it sits:
-       1. on whatever you point at or focus ([data-dot]); on a work tile it grows into the play button
-       2. beside the pointer while the pointer is moving
-       3. in the nearest "station": the empty full stop of the headline closest to the middle of the screen,
-          or, when none is near, its slot in the logo
-     It never goes back under its letter. On a red ground it turns to paper. */
-  const dot = document.querySelector('.dot-fly');
-  const stations = [...document.querySelectorAll('[data-station]')];
-  if (!dot || !stations.length) return;
-  const home = stations.find((s) => s.dataset.station === 'logo'), stops = stations.filter((s) => s !== home);
-  let px = -1, py = -1, moved = -1e9, held = null, x = null, y = null, s = 12;
-  if (fine) {
-    addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; moved = performance.now(); }, { passive: true });
-    document.addEventListener('pointerover', (e) => { held = e.target.closest ? e.target.closest('[data-dot]') : null; });
-    document.documentElement.addEventListener('pointerleave', () => { held = null; moved = -1e9; });
-  }
-  document.addEventListener('focusin', (e) => { const el = e.target.closest('[data-dot]'); if (el && el.matches(':focus-visible')) held = el; });
-  document.addEventListener('focusout', () => { held = null; });
-
-  function target(now) {
-    if (held && held.isConnected) {
-      if (held.dataset.dot === 'play') { const r = held.querySelector('.tile-pic').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, s: Math.min(72, r.width * .2), el: held }; }
-      const r = held.getBoundingClientRect();
-      return { x: rtl ? r.right + 14 : r.left - 14, y: r.top + r.height / 2, s: 11, el: held };
-    }
-    if (fine && !reduce && now - moved < 1500) return { x: px + (rtl ? -20 : 20), y: py + 22, s: 11, el: document.elementFromPoint(px, py) };
-    const vh = innerHeight, mid = vh * .45; let best = null, bestD = Infinity, rect = null;
-    for (const st of stops) {
-      const r = st.getBoundingClientRect(); if (!r.width) continue;
-      const cy = r.top + r.height / 2; if (cy < vh * .16 || cy > vh * .86) continue;
-      const d = Math.abs(cy - mid); if (d < bestD) { bestD = d; best = st; rect = r; }
-    }
-    if (!best && home) { best = home; rect = home.getBoundingClientRect(); }
-    if (!best) return null;
-    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, s: rect.width, el: best };
-  }
-  function frame(now) {
-    const t = target(now);
-    if (t) {
-      if (x === null) { x = t.x; y = t.y; s = t.s; dot.classList.add('on'); }
-      const k = reduce ? 1 : .17;
-      x += (t.x - x) * k; y += (t.y - y) * k; s += (t.s - s) * k;
-      dot.style.transform = `translate3d(${(x - 50).toFixed(2)}px, ${(y - 50).toFixed(2)}px, 0) scale(${(s / 100).toFixed(4)})`;
-      dot.classList.toggle('paper', !!(t.el && t.el.closest && t.el.closest('.g-red')));
-    }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
 })();

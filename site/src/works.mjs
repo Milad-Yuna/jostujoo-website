@@ -1,8 +1,8 @@
 // The work shown on the site. Every string is written twice, natively: [فارسی, English].
 //
 // To add a film:
-//   1. Put a colour frame in brand/frames/<id>.jpg and run `python3 tools/make_media.py` (makes the tile and the big frame).
-//   2. Add an entry below. `focus` is the point of the frame the crop should keep (x, y from 0 to 1).
+//   1. Put a colour frame in brand/frames/<id>.jpg and run `python3 tools/make_media.py` (makes the web-sized frame).
+//   2. Add an entry below. `focus` is the point of the frame a crop should keep (x, y from 0 to 1).
 //   3. When the film file exists, put it in media/films/<id>.mp4 and set `film: 'media/films/<id>.mp4'`.
 //
 // `sample: true` marks a frame made for the brand guide, not a finished film. The site labels those «قاب نمونه»
@@ -28,4 +28,4 @@ export const REEL = {
   shots: ['road', 'woman', 'singer', 'pomegranate', 'falconer', 'man', 'bazaar', 'tea', 'cinema', 'eye'],
 };
 
-export const HOME_WORKS = ['woman', 'road', 'singer', 'falconer', 'pomegranate', 'cinema'];   // the six shown on the home page
+export const HOME_WORKS = ['road', 'woman', 'cinema', 'falconer', 'bazaar'];   // shown on the home page; the first is the large one

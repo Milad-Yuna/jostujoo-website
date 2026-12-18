@@ -1,111 +1,112 @@
-"""Jostujoo identity v3 (Lalehzar): the Dot, the Persian wordmark and the lockups.
+"""Jostujoo identity v4: the Dot and the matched pair of wordmarks.
 
-The Persian word «جُسْتُجُو» keeps the drawing of identity v2 (Amiri Bold, emboldened, diamond dots, the long
-keshideh, vowel marks in the accent colour). What changes: three inks only, and the dot of «جو» is now a solid red diamond. It waits ahead of
-the word (to the left, the direction Persian is read) and never goes back. That diamond alone is the logo.
-Its diagonal is the brand's unit of measure: 1 dot.
+Both names are set in Alexandria Light. In Persian the dot of «جو» is missing; in English the dot of the second j is
+missing. In both, that dot waits one dot ahead of the word, on the baseline, in red. Every dot in the marks is the
+same diamond, and its width is the brand's unit: 1 dot.
 
-    python3 build_logo.py ../logo        # writes the SVG files and marks.json (used by build_bible.py)
+    python3 build_logo.py ../logo        # writes the SVG files and marks.json (used by the site and the bible)
 """
 import os, sys, json
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
+from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
-from shapely import affinity
-from shapely.ops import unary_union
-import lostdot as LD
-from lostdot import to_d
 
-FONTS = os.environ.get('FONTS', os.path.join(HERE, 'fonts'))
-LD.FONT = os.path.join(FONTS, 'Amiri-Bold.ttf')
-INK, PAPER, RED = '#15120F', '#EFE6D2', '#E5301C'
-VOWELS_RED = os.environ.get('VOWELS', 'red') == 'red'      # the vowel marks share the Dot's colour
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONT = os.path.join(os.environ.get('FONTS', os.path.join(HERE, 'fonts')), 'Alexandria-300.ttf')
+BLACK, WHITE, RED = '#0A0A0B', '#FFFFFF', '#FF3B1F'
+D = 120            # 1 dot: the diamond's width, in font units (1000 per em)
+H = D / 2
+EN_SCALE = 0.83    # the Latin name is set a little smaller so the two scripts look the same size
+
+_f = TTFont(FONT); _gs = _f.getGlyphSet(); _order = _f.getGlyphOrder()
+_font = hb.Font(hb.Face(open(FONT, 'rb').read()))
+num = lambda v: f'{v:.1f}'.rstrip('0').rstrip('.')
+def dia(cx, cy, h=H): return f'M{num(cx)} {num(cy - h)}L{num(cx + h)} {num(cy)}L{num(cx)} {num(cy + h)}L{num(cx - h)} {num(cy)}Z'
+
+def word(text, scale=1.0):
+    """Letters as outlines with every dot redrawn as a diamond. Returns path data, the dots' centres and the ink box."""
+    buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties(); hb.shape(_font, buf, {})
+    x, body, dots, xs, ys = 0, [], [], [], []
+    for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
+        rec = DecomposingRecordingPen(_gs); _gs[_order[info.codepoint]].draw(rec)
+        cs, cur = [], []
+        for op, a in rec.value:
+            cur.append((op, a))
+            if op in ('closePath', 'endPath'): cs.append(cur); cur = []
+        boxes = []
+        for c in cs:
+            pts = [q for _, a in c for q in a]; boxes.append((min(q[0] for q in pts), min(q[1] for q in pts), max(q[0] for q in pts), max(q[1] for q in pts)))
+        ox = x + pos.x_offset
+        for c, b in zip(cs, boxes):
+            small = b[2] - b[0] < 115 and b[3] - b[1] < 115
+            apart = all(o is b or b[2] < o[0] or b[0] > o[2] or b[3] < o[1] or b[1] > o[3] for o in boxes if o is b or not (o[2] - o[0] < 115 and o[3] - o[1] < 115))
+            if small and apart:                                   # a dot: redraw it as a diamond
+                dots.append([((b[0] + b[2]) / 2 + ox) * scale, -((b[1] + b[3]) / 2) * scale])
+            else:
+                pen = SVGPathPen(None, ntos=num); tp = TransformPen(pen, (scale, 0, 0, -scale, ox * scale, 0))
+                for op, a in c: getattr(tp, op)(*a)
+                body.append(pen.getCommands())
+                xs += [(b[0] + ox) * scale, (b[2] + ox) * scale]; ys += [-b[3] * scale, -b[1] * scale]
+        x += pos.x_advance
+    dots.sort()
+    for i in range(len(dots) - 1):                                # a pair of dots (ت): open them a little so the diamonds never touch
+        if abs(dots[i][1] - dots[i + 1][1]) < 1 and dots[i + 1][0] - dots[i][0] < D * scale + 8:
+            dots[i][0] -= 8 * scale; dots[i + 1][0] += 8 * scale
+    return dict(d=''.join(body), dots=dots, box=(min(xs), min(ys), max(xs), max(ys)), scale=scale)
+
+FA = word('جستحو')                      # «ح» is «ج» without its dot: the word with the dot of «جو» gone
+EN = word('jostuȷoo', EN_SCALE)         # «ȷ» is j without its dot
 
 def fill(role, var): return f'style="fill:var(--{role})"' if var else f'fill="{{{role}}}"'
-def dia(cx, cy, h): return f'M{cx:.1f} {cy - h:.1f}L{cx + h:.1f} {cy:.1f}L{cx:.1f} {cy + h:.1f}L{cx - h:.1f} {cy:.1f}Z'
+def letters(W, var, dx=0.0, dy=0.0):
+    h = H * W['scale']
+    m = f'<path d="{W["d"]}{"".join(dia(x, y, h) for x, y in W["dots"])}" {fill("ink", var)}/>'
+    return f'<g transform="translate({num(dx)} {num(dy)})">{m}</g>' if dx or dy else m
 
-def persian(mode):
-    """mode 'journey' = primary (long keshideh), 'ahead' = compact. Same construction as v2, solid dot."""
-    L = LD.build(mode=mode, bold=14, hollow=False, ahead_gap=2.0)      # the dot waits exactly 1 dot ahead
-    vow = affinity.translate(L['vow'], 0, 55)
-    kx, ky = L['kc']; h = L['lost_h'] * 1.55
-    return dict(ink=L['ink'], dots=L['dots'], vow=vow, dot=(kx, ky, h), body=L['ink'].bounds, home=L['origin'] + (L['lost_h'],),
-                bounds=unary_union([L['ink'], L['dots'], vow, L['knot']]).bounds)
-
-def latin(text, cap, tracking, x0, baseline, x1=None):
-    """Caption in Archivo SemiBold as outlines. If x1 is given, the tracking is solved so the word fills x0..x1."""
-    path = os.path.join(FONTS, 'Archivo-600.ttf')
-    f = TTFont(path); gs = f.getGlyphSet(); order = f.getGlyphOrder()
-    font = hb.Font(hb.Face(open(path, 'rb').read()))
-    buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties(); hb.shape(font, buf, {})
-    s = cap / f['OS/2'].sCapHeight
-    glyphs = [(order[i.codepoint], p.x_advance * s) for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
-    if x1 is not None: tracking = (x1 - x0 - sum(a for _, a in glyphs)) / (len(glyphs) - 1)
-    x, out = x0, []
-    for name, adv in glyphs:
-        pen = SVGPathPen(gs, ntos=lambda v: f'{v:.1f}'); gs[name].draw(TransformPen(pen, (s, 0, 0, -s, x, baseline)))
-        out.append(pen.getCommands()); x += adv + tracking
-    return ''.join(out), x - tracking
-
-def word_markup(P, var):
-    v = 'dot' if VOWELS_RED else 'ink'
-    return (f'<path d="{to_d(P["ink"])}{to_d(P["dots"])}" {fill("ink", var)}/><path d="{to_d(P["vow"])}" {fill(v, var)}/>'
-            f'<path d="{dia(*P["dot"])}" {fill("dot", var)}/>')
-
-def comp_wordmark(var, mode='journey'):
-    P = persian(mode); b = P['bounds']
-    return dict(markup=word_markup(P, var), box=b, unit=2 * P['dot'][2], dot=P['dot'], body=P['body'])
-
+def comp_fa(var):
+    b = FA['box']; cx = b[0] - D - H                               # one dot of air, then the Dot, sitting on the baseline
+    return dict(markup=letters(FA, var) + f'<path d="{dia(cx, -H)}" {fill("dot", var)}/>', box=(cx - H, b[1] - 0, b[2], b[3]), dot=(cx, -H, H), unit=D)
+def comp_en(var):
+    b = EN['box']; d = D * EN_SCALE; cx = b[2] + d + d / 2
+    return dict(markup=letters(EN, var) + f'<path d="{dia(cx, -d / 2, d / 2)}" {fill("dot", var)}/>', box=(b[0], b[1], cx + d / 2, b[3]), dot=(cx, -d / 2, d / 2), unit=d)
 def comp_lockup(var):
-    """Wordmark with the English name as a small caption, set under the road and as wide as the letters."""
-    P = persian('journey'); b = P['bounds']; ib = P['body']; u = 2 * P['dot'][2]
-    cap = u * 0.30; top = b[3] + u * 0.55
-    d, _ = latin('JOSTUJOO', cap, 0, ib[0] + 6, top + cap, x1=ib[2] - 6)
-    return dict(markup=word_markup(P, var) + f'<path d="{d}" {fill("ink", var)}/>', box=(b[0], b[1], b[2], top + cap), unit=u, dot=P['dot'], body=ib)
-
+    """Both names on one line, meeting at a single dot: English arrives from the left, Persian from the right."""
+    eb, fb = EN['box'], FA['box']
+    cx = eb[2] + D + H; fx = cx + H + D - fb[0]
+    m = letters(EN, var) + f'<path d="{dia(cx, -H)}" {fill("dot", var)}/>' + letters(FA, var, fx)
+    return dict(markup=m, box=(eb[0], min(eb[1], fb[1]), fx + fb[2], max(eb[3], fb[3])), dot=(cx, -H, H), unit=D)
+def comp_stacked(var):
+    """Persian above English, each with its own dot ahead of it."""
+    f, e = comp_fa(var), comp_en(var); fb, eb = f['box'], e['box']
+    dy = fb[3] - eb[1] + D * 1.4; dx = (fb[0] + fb[2]) / 2 - (eb[0] + eb[2]) / 2
+    return dict(markup=f['markup'] + f'<g transform="translate({num(dx)} {num(dy)})">{e["markup"]}</g>', box=(min(fb[0], eb[0] + dx), fb[1], max(fb[2], eb[2] + dx), eb[3] + dy), unit=D)
 def comp_dot(var, h=100):
     return dict(markup=f'<path d="{dia(0, 0, h)}" {fill("dot", var)}/>', box=(-h, -h, h, h), unit=2 * h)
 
-def comp_signature(var, h=74):
-    """English signature: the name, then the dot ahead of it (to the right, the direction English is read)."""
-    cap = 2 * h * 0.62
-    d, end = latin('JOSTUJOO', cap, cap * 0.34, 0, cap / 2)
-    cx = end + 2 * h * 0.9 + h
-    return dict(markup=f'<path d="{d}" {fill("ink", var)}/><path d="{dia(cx, 0, h)}" {fill("dot", var)}/>', box=(0, -h, cx + h, h), unit=2 * h)
+COMPONENTS = {'dot': comp_dot, 'wordmark-fa': comp_fa, 'wordmark-en': comp_en, 'lockup': comp_lockup, 'lockup-stacked': comp_stacked}
+THEMES = {'on-black': (BLACK, WHITE, RED), 'on-white': (WHITE, BLACK, RED)}        # ground: (background, letters, dot)
 
-COMPONENTS = {'dot': comp_dot, 'wordmark': comp_wordmark, 'wordmark-compact': lambda v: comp_wordmark(v, 'ahead'),
-              'lockup': comp_lockup, 'signature': comp_signature}
-THEMES = {  # ground: (background, ink, dot)
-    'paper': (PAPER, INK, RED),
-    'ink': (INK, PAPER, RED),
-    'red': (RED, INK, PAPER),          # a red ground means you are inside the dot, so the dot turns to paper
-}
-
-def export(key, theme, ground=False):
-    comp = COMPONENTS[key](False); bg, ink, dot = THEMES[theme]; b = comp['box']; p = comp['unit']     # clear space: 1 dot
+def export(key, theme):
+    comp = COMPONENTS[key](False); bg, ink, dot = THEMES[theme]; b = comp['box']; p = comp['unit']      # clear space: 1 dot
     x, y, w, h = b[0] - p, b[1] - p, b[2] - b[0] + 2 * p, b[3] - b[1] + 2 * p
-    body = comp['markup'].replace('{ink}', ink).replace('{dot}', dot)
-    rect = f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" fill="{bg}"/>' if ground else ''
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x:.0f} {y:.0f} {w:.0f} {h:.0f}">{rect}{body}</svg>\n'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{num(x)} {num(y)} {num(w)} {num(h)}">{comp["markup"].replace("{ink}", ink).replace("{dot}", dot)}</svg>\n'
 
 if __name__ == '__main__':
     od = sys.argv[1]; os.makedirs(od, exist_ok=True)
     for key in COMPONENTS:
         for t in THEMES:
             open(f'{od}/jostujoo-{key}-{t}.svg', 'w').write(export(key, t))
-    for name, bg, dot, r in (('favicon', INK, RED, 0.16), ('avatar', PAPER, RED, 0)):      # the dot alone
-        s = 640
-        open(f'{od}/{name}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-s/2:.0f} {-s/2:.0f} {s} {s}">'
-            f'<rect x="{-s/2:.0f}" y="{-s/2:.0f}" width="{s}" height="{s}" rx="{s*r:.0f}" fill="{bg}"/><path d="{dia(0, 0, 100)}" fill="{dot}"/></svg>\n')
+    icon = lambda bg, dot, r: (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-320 -320 640 640"><rect x="-320" y="-320" width="640" height="640" rx="{r}" fill="{bg}"/>'
+                               f'<path d="{dia(0, 0, 92)}" fill="{dot}"/></svg>\n')
+    open(f'{od}/favicon.svg', 'w').write(icon(BLACK, RED, 140))
+    open(f'{od}/avatar-black.svg', 'w').write(icon(BLACK, RED, 0))
+    open(f'{od}/avatar-white.svg', 'w').write(icon(WHITE, RED, 0))
+    open(f'{od}/avatar-red.svg', 'w').write(icon(RED, WHITE, 0))
     marks = {}
     for key in COMPONENTS:
         c = COMPONENTS[key](True)
         marks[key] = {k: ([round(float(x), 1) for x in v] if isinstance(v, tuple) else v) for k, v in c.items()}
-    for mode, key in (('journey', 'parts'), ('ahead', 'parts-compact')):       # separate layers, for the diagrams in the bible
-        P = persian(mode)
-        marks[key] = dict(ink=to_d(P['ink']), dots=to_d(P['dots']), vow=to_d(P['vow']), dot=[round(v, 1) for v in P['dot']],
-                          home=[round(v, 1) for v in P['home']], body=[round(v, 1) for v in P['body']], box=[round(v, 1) for v in P['bounds']])
     json.dump(marks, open(os.path.join(HERE, 'marks.json'), 'w'), ensure_ascii=False)
     print('wrote', od, 'and marks.json')
