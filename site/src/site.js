@@ -52,14 +52,28 @@
     }
   }
 
+  /* ---- what we make: the panel you point at, tap or focus opens; until you do, they take turns ---- */
+  document.querySelectorAll('[data-panels]').forEach((box) => {
+    const ps = [...box.children]; let i = 0, touched = false, seen = false;
+    const open = (n) => { i = n; ps.forEach((p, k) => { p.classList.toggle('on', k === n); p.setAttribute('aria-pressed', String(k === n)); }); };
+    ps.forEach((p, k) => {
+      const pick = () => { touched = true; open(k); };
+      p.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(); });
+      p.addEventListener('click', pick); p.addEventListener('focus', pick);
+    });
+    if (reduce || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver((es) => { seen = es[0].isIntersecting; }, { threshold: .5 }).observe(box);
+    setInterval(() => { if (seen && !touched && !document.hidden && innerWidth > 600) open((i + 1) % ps.length); }, 3200);
+  });
+
   /* ---- things rise into place the first time they come on screen ---- */
-  const rise = [...document.querySelectorAll('.band .eyebrow, .band .display, .band .lede, .band .row, .head-row, .make > div, .tile, .verse, .verse-en, .promises li, .name-mark, .split > *')]
+  const rise = [...document.querySelectorAll('.band .eyebrow, .band .display, .band .lede, .band .row, .head-row, .intro > *, .panels, .tile, .verse, .verse-en, .promises li, .name-mark, .split > *')]
     .filter((el) => !el.closest('.page-head') || el.closest('.split'));
   if (rise.length && !reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     rise.forEach((el) => {
       el.setAttribute('data-rv', '');
-      const sibs = el.parentElement.matches('.make, .tiles, .promises') ? [...el.parentElement.children].indexOf(el) % 3 : 0;
+      const sibs = el.parentElement.matches('.tiles, .promises') ? [...el.parentElement.children].indexOf(el) % 3 : 0;
       if (sibs) el.style.setProperty('--rv-d', sibs * .08 + 's');
       io.observe(el);
     });

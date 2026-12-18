@@ -35,18 +35,24 @@ function tile(c, w, big = false) {
   </button>`;
 }
 
+// What we make, shown instead of told: one tall film panel per kind of work. The open panel is wide, the rest wait as strips.
 const MAKE = [
-  ['فیلم تبلیغاتی', 'Commercials', 'برای تلویزیون، سینما و شبکه‌های اجتماعی.', 'For television, cinema and social.'],
-  ['فیلم برند', 'Brand films', 'داستان یک برند، در یک تا سه دقیقه.', 'A brand\'s story, in one to three minutes.'],
-  ['موزیک‌ویدیو', 'Music videos', 'فیلم، لوپ، کاور و تیزر برای یک آهنگ.', 'The film, the loops, the cover and the teasers for one song.'],
-  ['فیلم کوتاه', 'Short films', 'فیلم‌های خود استودیو، برای جشنواره و پرده.', 'The studio\'s own films, made for festivals and the big screen.'],
-  ['تیتراژ و تیزر', 'Titles and trailers', 'تیتراژ، تیزر و آنونس برای فیلم و سریال.', 'Title sequences, teasers and trailers for films and series.'],
-  ['و هر چیز دیگر', 'And everything else', 'اگر تصویر متحرک است و با هوش مصنوعی ساخته می‌شود، کار ماست.', 'If it moves and AI can make it, it is our work.'],
+  ['pomegranate', 'فیلم تبلیغاتی', 'Commercials', 'برای تلویزیون، سینما و شبکه‌های اجتماعی.', 'For television, cinema and social.'],
+  ['falconer', 'فیلم برند', 'Brand films', 'داستان یک برند، در یک تا سه دقیقه.', 'A brand\'s story, in one to three minutes.'],
+  ['singer', 'موزیک‌ویدیو', 'Music videos', 'فیلم، لوپ، کاور و تیزر برای یک آهنگ.', 'The film, the loops, the cover and the teasers for one song.'],
+  ['road', 'فیلم کوتاه', 'Short films', 'فیلم‌های خود استودیو، برای جشنواره و پرده.', 'The studio\'s own films, made for festivals and the big screen.'],
+  ['cinema', 'تیتراژ و تیزر', 'Titles and trailers', 'تیتراژ، تیزر و آنونس برای فیلم و سریال.', 'Title sequences, teasers and trailers for films and series.'],
 ];
-const make = (c) => `<div class="make">${MAKE.map(([fa, en, dfa, den]) => `<div><h3>${c.t(fa, en)}</h3><p>${c.t(dfa, den)}</p></div>`).join('')}</div>`;
+const make = (c) => `<div class="panels" data-panels>${MAKE.map(([id, fa, en, dfa, den], i) => {
+  const w = byId[id];
+  return `<button class="panel${i ? '' : ' on'}" type="button" aria-pressed="${!i}">
+    <img src="${c.asset(`media/frames/${id}.jpg`)}" loading="lazy" alt="" style="object-position:${w.focus[0] * 100}% ${w.focus[1] * 100}%">
+    <span class="panel-txt"><small>${c.t('۰' + '۱۲۳۴۵'[i], '0' + (i + 1))}</small><b>${c.t(fa, en)}</b><span>${c.t(dfa, den)}</span></span>
+  </button>`; }).join('')}</div>
+  <p class="panels-note">${c.t('و هر چیز دیگری که تصویر متحرک باشد و با هوش مصنوعی ساخته شود.', 'And anything else that moves and can be made with AI.')}</p>`;
 
 const couplet = (c) => `
-<section class="band mist couplet"><div class="wrap">
+<section class="couplet"><img src="${c.asset('media/frames/eye.jpg')}" loading="lazy" alt=""><div class="wrap">
   <p class="verse" lang="fa" dir="rtl">گفتند یافت می‌نشود، جُسته‌ایم ما<br>گفت آنکه یافت می‌نشود، آنم آرزوست</p>
   ${c.lang === 'en' ? '<p class="verse-en">“They said: it cannot be found, we have searched.<br>He said: what cannot be found is what I long for.”</p>' : ''}
   <p class="eyebrow">${c.t('مولانا · دیوان شمس', 'Rumi · Divan-e Shams')}</p>
@@ -82,15 +88,16 @@ export function home(c) {
   </div>
 </section>
 
-<section class="band white"><div class="wrap">
-  <p class="eyebrow">${t('استودیو', 'The studio')}</p>
-  <h2 class="display">${t('با هوش مصنوعی فیلم می‌سازیم. فیلم خوب', 'We make films with AI. Good ones')}${dot}</h2>
-  <p class="lede">${t('از تبلیغ سی‌ثانیه‌ای تا فیلم کوتاه. هوش مصنوعی را مثل دوربین به کار می‌بریم، نه مثل ترفند، و هر قاب را یک انسان کارگردانی می‌کند.',
-    'From a thirty-second commercial to a short film. We use AI the way others use a camera, not as a trick, and a person directs every frame.')}</p>
+<section class="band black"><div class="wrap">
+  <div class="intro">
+    <h2 class="display">${t('با هوش مصنوعی فیلم می‌سازیم. فیلم خوب', 'We make films with AI. Good ones')}${dot}</h2>
+    <p class="lede">${t('از تبلیغ سی‌ثانیه‌ای تا فیلم کوتاه. هوش مصنوعی را مثل دوربین به کار می‌بریم، نه مثل ترفند، و هر قاب را یک انسان کارگردانی می‌کند.',
+      'From a thirty-second commercial to a short film. We use AI the way others use a camera, not as a trick, and a person directs every frame.')}</p>
+  </div>
   ${make(c)}
 </div></section>
 
-<section class="band black" id="work"><div class="wrap">
+<section class="band white" id="work"><div class="wrap">
   <div class="head-row"><h2>${t('کارها', 'Work')}</h2><a class="link" href="${href('work')}">${t('همهٔ کارها', 'All work')}</a></div>
   <div class="tiles">${tile(c, first, true)}${rest.map((w) => tile(c, w)).join('')}</div>
 </div></section>
@@ -133,8 +140,8 @@ export function studio(c) {
   </div>
 </div></section>
 
-<section class="band mist"><div class="wrap">
-  <p class="eyebrow">${t('چه می‌سازیم', 'What we make')}</p>
+<section class="band black"><div class="wrap">
+  <div class="head-row"><h2>${t('چه می‌سازیم', 'What we make')}</h2></div>
   ${make(c)}
 </div></section>
 
