@@ -1,0 +1,39 @@
+/* Jostujoo design tokens · identity v4 */
+:root {
+  /* colour */
+  --jj-black: #0a0a0b;        /* the main ground */
+  --jj-white: #ffffff;
+  --jj-mist: #f5f5f3;         /* the quiet light ground */
+  --jj-grey: #86868b;         /* labels, the second voice */
+  --jj-red: #ff3b1f;          /* the Dot, and nothing else */
+  --jj-line-dark: #2a2a2d;    /* hairlines on black */
+  --jj-line-light: #d9d9d6;   /* hairlines on white */
+  --jj-text-on-dark: #ffffff;   --jj-text-on-dark-2: #a1a1a6;
+  --jj-text-on-light: #1d1d1f;  --jj-text-on-light-2: #6e6e73;
+
+  /* type: Alexandria Light for display in both scripts; Vazirmatn for Persian text, Inter for English text */
+  --jj-font-display: 'Alexandria', 'Vazirmatn', system-ui, sans-serif;
+  --jj-font-text-fa: 'Vazirmatn', 'Inter', system-ui, sans-serif;
+  --jj-font-text-en: 'Inter', 'Vazirmatn', system-ui, sans-serif;
+  --jj-weight-display: 300;
+  --jj-size-display: clamp(38px, 6.6vw, 96px);
+  --jj-size-heading: clamp(30px, 3.8vw, 52px);
+  --jj-size-subhead: clamp(19px, 1.8vw, 24px);
+  --jj-size-text: 17px;
+  --jj-size-label: 13px;
+  --jj-tracking-display-en: -0.022em;   /* Persian is never letter-spaced */
+
+  /* space and shape */
+  --jj-gutter: clamp(20px, 5vw, 72px);
+  --jj-band: clamp(76px, 11vw, 168px);
+  --jj-radius-frame: 6px;
+  --jj-radius-button: 999px;
+  --jj-button-height: 46px;
+  --jj-dot: 0.15em;                     /* the Dot's side, as a share of the type size */
+
+  /* motion */
+  --jj-ease: cubic-bezier(.2, .7, .2, 1);
+  --jj-rise: 0.9s;
+}
+/* the Dot as the full stop of a headline */
+.jj-dot { display: inline-block; width: var(--jj-dot); height: var(--jj-dot); background: var(--jj-red); transform: rotate(45deg); margin-inline-start: .16em; vertical-align: .03em; }

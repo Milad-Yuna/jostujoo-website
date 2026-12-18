@@ -32,6 +32,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; text-align: i
 
 /* the Dot: the only red thing. A small diamond that ends a headline the way a full stop would. */
 .dot { display: inline-block; width: .15em; height: .15em; background: var(--red); transform: rotate(45deg); margin-inline-start: .16em; vertical-align: .03em; }
+.nb { white-space: nowrap; }
 .mark { --ink: currentColor; --dot: var(--red); width: 100%; height: auto; overflow: visible; }
 
 /* ---------------------------------------------------------------- type */

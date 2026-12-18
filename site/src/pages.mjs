@@ -25,6 +25,7 @@ export const DESC = {
 
 const byId = Object.fromEntries(WORKS.map((w) => [w.id, w]));
 const dot = '<i class="dot" aria-hidden="true"></i>';           // the Dot as the full stop of a headline
+const end = (s) => s.replace(/(\S+)$/, `<span class="nb">$1${dot}</span>`);   // the last word keeps its Dot beside it
 
 function tile(c, w, big = false) {
   const { t, asset } = c;
@@ -78,7 +79,7 @@ export function home(c) {
   <div class="shade" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div>
-      <h1 class="display"><span class="vh">${t('جستجو: ', 'Jostujoo: ')}</span>${t('آنچه یافت می‌نشود، می‌سازیم', 'We make what cannot be found')}${dot}</h1>
+      <h1 class="display"><span class="vh">${t('جستجو: ', 'Jostujoo: ')}</span>${end(t('آنچه یافت می‌نشود، می‌سازیم', 'We make what cannot be found'))}</h1>
       <div class="row"><a class="btn" href="#work">${t('کارها را ببینید', 'See the work')}</a><span class="sub">${t('استودیوی فیلم هوش مصنوعی', 'AI film studio')}</span></div>
     </div>
     <div class="hero-side">
@@ -90,7 +91,7 @@ export function home(c) {
 
 <section class="band black"><div class="wrap">
   <div class="intro">
-    <h2 class="display">${t('با هوش مصنوعی فیلم می‌سازیم. فیلم خوب', 'We make films with AI. Good ones')}${dot}</h2>
+    <h2 class="display">${end(t('با هوش مصنوعی فیلم می‌سازیم. فیلم خوب', 'We make films with AI. Good ones'))}</h2>
     <p class="lede">${t('از تبلیغ سی‌ثانیه‌ای تا فیلم کوتاه. هوش مصنوعی را مثل دوربین به کار می‌بریم، نه مثل ترفند، و هر قاب را یک انسان کارگردانی می‌کند.',
       'From a thirty-second commercial to a short film. We use AI the way others use a camera, not as a trick, and a person directs every frame.')}</p>
   </div>
@@ -110,7 +111,7 @@ export function work(c) {
   const { t } = c;
   return `
 <header class="band black page-head"><div class="wrap">
-  <h1 class="display">${t('کارها', 'Work')}${dot}</h1>
+  <h1 class="display">${end(t('کارها', 'Work'))}</h1>
   <p class="lede">${t('نخستین فیلم‌های جستجو در راه‌اند. تا آن روز، این قاب‌ها نشان می‌دهند چه می‌سازیم و چطور نگاه می‌کنیم.',
     'Jostujoo\'s first films are on their way. Until then, these frames show what we make and how we look at things.')}</p>
 </div></header>
@@ -125,7 +126,7 @@ export function studio(c) {
   const { t } = c;
   return `
 <header class="band black page-head"><div class="wrap">
-  <h1 class="display">${t('استودیو', 'Studio')}${dot}</h1>
+  <h1 class="display">${end(t('استودیو', 'Studio'))}</h1>
   <p class="lede">${t('جستجو استودیوی فیلم هوش مصنوعی است. از تبلیغ سی‌ثانیه‌ای تا فیلم کوتاه، هر قاب را یک انسان کارگردانی می‌کند.',
     'Jostujoo is an AI film studio. From a thirty-second commercial to a short film, a person directs every frame.')}</p>
 </div></header>
@@ -197,7 +198,7 @@ export function lost(c) {
   return `
 <section class="band black page-head lost"><div class="wrap">
   <p class="eyebrow lat">404</p>
-  <h1 class="display">${t('این صفحه هم گم شده', 'This page is lost too')}${dot}</h1>
+  <h1 class="display">${end(t('این صفحه هم گم شده', 'This page is lost too'))}</h1>
   <p class="lede">${t('تقصیر نقطه نیست.', 'Don\'t blame the dot.')}</p>
   <div class="row"><a class="btn fill" href="${href('home')}">${t('برگردیم خانه', 'Back to the start')}</a><a class="btn" href="${href('work')}">${t('کارها', 'See the work')}</a></div>
 </div></section>`;

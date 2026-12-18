@@ -2,8 +2,8 @@
 
 The website and brand of **Jostujoo**, a bilingual (Persian + English) AI film studio.
 
-- Website: [`site/`](site/README.md). Persian-first. It opens on the reel, and the Dot travels the page.
-- Brand bible (identity v3), logo, tokens, frames: [`brand/`](brand/README.md)
+- Website: [`site/`](site/README.md). English at `/`, Persian at `/fa/`. It opens on the reel.
+- Brand bible (identity v4), logo, tokens, frames, social templates: [`brand/`](brand/README.md)
 - Brand context for AI tools: [`.agents/brand-context.md`](.agents/brand-context.md)
 
 ## Publishing the website

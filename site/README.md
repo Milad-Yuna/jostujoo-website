@@ -1,11 +1,12 @@
-# جستجو · Jostujoo website
+# Jostujoo · جستجو website
 
-Persian-first (right to left at `/`), English at `/en/`. Static HTML, CSS and JS with no dependencies.
-It wears identity v3 (see [`../brand/`](../brand/README.md)): three inks, and one red Dot that travels the page.
+Two languages as equals: English at `/`, Persian (right to left) at `/fa/`. A first visit follows the browser's
+language, and the language a visitor picks is remembered. Static HTML, CSS and JS with no dependencies.
+It wears identity v4 (see [`../brand/`](../brand/README.md)): black, white and one red dot.
 
-**The first thing a visitor sees is the reel.** It fills the screen and plays by itself, muted, in full colour,
-with a caption naming each shot. Below it the page turns to paper: what the studio makes, the work, Rumi's couplet,
-and the closing question «دنبال چه می‌گردید؟».
+**The first thing a visitor sees is the reel.** It fills the screen and plays by itself, muted, with a caption naming
+each shot. Below it: one statement, "what we make" as five tall film panels, the work in full colour, Rumi's couplet
+over a frame, and the closing question "What are you looking for?".
 
 ```bash
 cd site
@@ -18,9 +19,9 @@ node serve.mjs dist     # http://localhost:4321
 | `src/pages.mjs` | All pages: home, work, studio, contact and the 404. Every string is written twice: `t('فارسی', 'English')` |
 | `src/works.mjs` | **The films and the reel.** This is the file you will edit most |
 | `src/site.css` | Layout and type, from the brand tokens |
-| `src/site.js` | The reel, the work tiles, the player, the form, and the travelling Dot |
+| `src/site.js` | The reel, the header, the film panels, the player and the form |
 | `media/reel/` | `reel.mp4` (wide), `reel-vertical.mp4` (phones held upright) and their posters |
-| `media/tiles/` · `media/frames/` | Work-grid pictures (one-ink and colour) and the big frames, made by `tools/make_media.py` |
+| `media/frames/` | The frames at web size, made by `tools/make_media.py` |
 | `tools/make_reel.py` | Cuts the stand-in reel from the still frames in `brand/frames/` |
 | `build.mjs` · `serve.mjs` | Build and local preview |
 
@@ -36,19 +37,18 @@ node serve.mjs dist     # http://localhost:4321
 ## Add a film
 
 1. Put a colour frame from the film in `../brand/frames/<id>.jpg` and run `python3 tools/make_media.py`
-   (needs Pillow and numpy). It makes the one-ink tile, its colour twin and the large frame.
+   (needs Pillow). It makes the web-size frame.
 2. Add an entry to `WORKS` in `src/works.mjs`.
 3. Put the film in `media/films/<id>.mp4` and set `film: 'media/films/<id>.mp4'`. The player then plays it.
 
 Entries marked `sample: true` are frames made for the brand guide, not finished films. The site labels them
-«قاب نمونه» / "Sample frame". Remove the flag once an entry is a real film.
+"Sample frame" / «قاب نمونه». Remove the flag once an entry is a real film.
 
-## The Dot
+## What we make (the film panels)
 
-One red diamond lives on each page (`.dot-fly`). It sits, in this order of priority: on whatever you point at or
-focus (`data-dot`; on a work tile it grows into the play button), beside the pointer while it moves, or in the
-nearest "station" (`data-station`): the empty full stop of the headline nearest the middle of the screen, or its
-slot in the logo. On a red ground it turns to paper. It never returns under its letter.
+The five panels on the home and studio pages are listed in `MAKE` at the top of `src/pages.mjs`: a frame id from
+`works.mjs`, the name of the kind of work and one line about it, in both languages. The open panel is wide; the others
+wait as strips. They take turns until a visitor points at, taps or focuses one. On a phone they become a shelf to swipe.
 
 ## Before going live
 

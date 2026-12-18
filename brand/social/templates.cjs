@@ -17,7 +17,8 @@ const frame = (name, b, pos = [50, 50], style = '') => `<img class="fr" src="../
 const shade = (b) => `<i class="shade" style="${box(b)}"></i>`;                 // the soft black foot that carries white words
 const dot = (size, style) => `<i class="dot" style="width:${size}cqw;${style}"></i>`;
 const stop = '<i class="stop"></i>';                                           // the Dot as the full stop of a headline
-const d = (text, style, fa) => `<span class="d${fa ? ' fa' : ''}" style="${style}">${text}</span>`;       // display line
+// display line; the last word and its Dot are kept together so the Dot never drops to a line of its own
+const d = (text, style, fa) => `<span class="d${fa ? ' fa' : ''}" style="${style}">${text.replace(/(\S+)(<i class="stop"><\/i>)$/, '<span style="white-space:nowrap">$1$2</span>')}</span>`;
 const t = (text, style, fa) => `<span class="t${fa ? ' fa' : ''}" style="${style}">${text}</span>`;       // text line
 const cap = (text, style) => `<span class="cap" style="${style}">${text}</span>`;                         // small Latin label
 const guide = (b, style = '') => `<i class="guide" style="${box(b)}${style}"></i>`;                       // a place YouTube covers with its own element
@@ -87,7 +88,7 @@ add('instagram/story-announcement.jpg', ST, 'black',
 add('instagram/story-question.jpg', ST, 'mist',
   mark('wordmark-fa', `right:${M}cqw;top:27cqw;width:18cqw`) +
   d('دنبال چه می‌گردید؟', `left:${M}cqw;right:${M}cqw;top:50cqw;font-size:13cqw`, true) +
-  t('فیلمی که در سر دارید را همین‌جا بنویسید.', `left:${M}cqw;right:${M}cqw;top:74cqw;font-size:3.8cqw`, true));
+  t('فیلمی که در سر دارید را همین‌جا بنویسید.', `left:${M}cqw;right:${M}cqw;top:95cqw;font-size:3.8cqw`, true));
 
 add('instagram/reel-cover.jpg', ST, 'black',
   frame('singer', [0, 0, 100, H916], [30, 50]) + shade([0, 76, 100, 64]) + `<i style="${box([0, 139.9, 100, H916 - 139.9])}background:rgba(10,10,11,.92)"></i>` +
@@ -151,12 +152,12 @@ add('x/post-frame.jpg', { w: 1600, h: 900 }, 'black', frame('cinema', [0, 0, 100
 
 add('x/post-card.jpg', { w: 1600, h: 900 }, 'black',
   mark('wordmark-en', 'left:6cqw;top:6cqw;width:13cqw') +
-  d(`We make what cannot be found${stop}`, 'left:6cqw;right:24cqw;top:19cqw;font-size:8.6cqw') +
+  d(`We make what cannot be found${stop}`, 'left:6cqw;right:10cqw;top:19cqw;font-size:8.6cqw') +
   t('AI film studio · jostujoo.studio', 'left:6cqw;bottom:5.6cqw;font-size:1.7cqw'));
 
 add('x/post-quote.jpg', { w: 1600, h: 900 }, 'white',
-  d(`گفت آنکه یافت می‌نشود، آنم آرزوست${stop}`, 'left:8cqw;right:8cqw;top:19cqw;font-size:5.6cqw;text-align:center', true) +
-  t('“What cannot be found is what I long for.”', 'left:8cqw;right:8cqw;top:33cqw;font-size:1.9cqw;text-align:center') +
+  d(`گفت آنکه یافت می‌نشود،<br>آنم آرزوست${stop}`, 'left:8cqw;right:8cqw;top:11cqw;font-size:5.6cqw;text-align:center;line-height:1.75', true) +
+  t('“What cannot be found is what I long for.”', 'left:8cqw;right:8cqw;top:35cqw;font-size:1.9cqw;text-align:center') +
   cap('Rumi · Divan-e Shams', 'left:8cqw;right:8cqw;bottom:5.6cqw;text-align:center;font-size:1.2cqw'));
 
 module.exports = { TEMPLATES: T };

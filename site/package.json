@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "جستجو · Jostujoo website. Persian-first, bilingual, no dependencies.",
+  "description": "Jostujoo · جستجو website. English and Persian as equals, no dependencies.",
   "scripts": {
     "build": "node build.mjs",
     "serve": "node serve.mjs dist",

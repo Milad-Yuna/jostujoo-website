@@ -1,0 +1,17 @@
+TITLE · نام فیلم
+A Jostujoo film · فیلمی از جستجو
+
+One sentence about the film.
+یک جمله دربارهٔ فیلم.
+
+Made with AI, directed by people.
+ساخته‌شده با هوش مصنوعی، با کارگردانی انسان.
+
+Direction  …
+Music  …
+Client  …
+
+00:00  Opening
+00:00  …
+
+jostujoo.studio

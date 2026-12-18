@@ -1,0 +1,199 @@
+<title>Jostujoo Brand Bible</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500&family=Inter:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600&display=swap">
+<style>
+:root { --black: #0a0a0b; --white: #ffffff; --mist: #f5f5f3; --grey: #86868b; --line: #2a2a2d; --red: #ff3b1f;
+  --display: 'Alexandria', 'Vazirmatn', system-ui, sans-serif; --text: 'Inter', 'Vazirmatn', system-ui, sans-serif;
+  --gut: clamp(20px, 5vw, 72px); --ease: cubic-bezier(.2, .7, .2, 1); }
+html[data-lang=fa] { --text: 'Vazirmatn', 'Inter', system-ui, sans-serif; }
+html[data-lang=en] .fa, html[data-lang=fa] .en { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--black); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--black); color: var(--white); font: 400 17px/1.6 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+html[data-lang=fa] body { line-height: 1.95; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; } ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; } img, svg, video { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.lat { font-family: 'Inter', system-ui, sans-serif; direction: ltr; unicode-bidi: isolate; }
+.nb { white-space: nowrap; }
+
+/* grounds */
+.g-black { --bg: var(--black); --ink: var(--white); --ink2: #a1a1a6; --rule: var(--line); --guide: #6e6e73; --dot: var(--red); --tile: #151517; }
+.g-white { --bg: var(--white); --ink: #1d1d1f; --ink2: #6e6e73; --rule: #d9d9d6; --guide: #a1a1a6; --dot: var(--red); --tile: var(--mist); }
+.g-mist { --bg: var(--mist); --ink: #1d1d1f; --ink2: #6e6e73; --rule: #d9d9d6; --guide: #a1a1a6; --dot: var(--red); --tile: var(--white); }
+.g-black, .g-white, .g-mist { background: var(--bg); color: var(--ink); }
+.dot { display: inline-block; width: .15em; height: .15em; background: var(--red); transform: rotate(45deg); margin-inline-start: .16em; vertical-align: .03em; }
+.mark { --ink: currentColor; width: 100%; height: auto; overflow: visible; }
+.fig { width: 100%; height: auto; overflow: visible; }
+
+/* the bar */
+.bar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; padding-inline: var(--gut); background: rgba(10, 10, 11, .86); -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px); border-bottom: 1px solid rgba(255, 255, 255, .08); color: var(--white); font-size: 13px; }
+.bar .mark { width: 104px; } html[data-lang=fa] .bar .mark { width: 84px; }
+.bar span { color: #a1a1a6; }
+.bar button { padding: 5px 13px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; font-family: 'Inter', 'Vazirmatn', sans-serif; }
+.bar button:hover { border-color: var(--white); }
+
+/* bands and type */
+.wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--gut); }
+.band { padding-block: clamp(72px, 10vw, 150px); }
+.stack > * + * { margin-top: clamp(36px, 5vw, 72px); }
+.display { font: 300 clamp(34px, 5.4vw, 76px)/1.08 var(--display); letter-spacing: -.022em; text-wrap: balance; }
+html[data-lang=fa] .display { line-height: 1.45; letter-spacing: 0; }
+.ch .no { font: 300 15px/1 var(--display); color: var(--grey); margin-bottom: clamp(18px, 2.4vw, 30px); letter-spacing: .04em; }
+.lede { font-size: clamp(18px, 1.8vw, 23px); line-height: 1.5; max-width: 36em; color: var(--ink2); margin-top: clamp(18px, 2.4vw, 32px); text-wrap: pretty; }
+html[data-lang=fa] .lede { line-height: 1.95; }
+h3 { font: 400 clamp(19px, 1.8vw, 24px)/1.3 var(--display); letter-spacing: -.01em; }
+html[data-lang=fa] h3 { letter-spacing: 0; line-height: 1.7; }
+h4 { font: 500 13px/1.4 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
+html[data-lang=fa] h4 { letter-spacing: 0; font-size: 14px; }
+p { max-width: 40em; } .muted, .cap { color: var(--ink2); } .cap { font-size: 14px; margin-top: 12px; }
+strong { font-weight: 600; }
+.cols { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); align-items: start; }
+.cols.mid { align-items: center; }
+.item { border-top: 1px solid var(--rule); padding-top: 20px; }
+.item h3 + p, .item h4 + p { margin-top: 8px; } .item p { color: var(--ink2); font-size: 16px; }
+
+/* tiles: a ground to show something on */
+.tile { position: relative; display: grid; place-items: center; border-radius: 6px; padding: clamp(24px, 4.4vw, 64px); min-height: 220px; overflow: hidden; }
+.tile.g-white { border: 1px solid #e6e6e3; } .g-black .tile.g-black { border: 1px solid var(--line); }
+.tile.flat { background: var(--tile); }
+.tile.text { display: block; place-items: normal; min-height: 0; text-align: start; }
+.tile .mark-lockup { max-width: 620px; } .tile .mark-wordmark-fa { max-width: 300px; } .tile .mark-wordmark-en { max-width: 330px; }
+.tile .mark-lockup-stacked { max-width: 300px; } .tile .mark-dot { max-width: 84px; }
+
+/* cover */
+.cover { min-height: calc(100vh - 56px); min-height: calc(100svh - 56px); display: flex; flex-direction: column; justify-content: space-between; gap: 60px; padding-block: clamp(40px, 6vw, 80px); }
+.cover .mark-lockup { max-width: 860px; }
+.cover .row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; font-size: 14px; color: #a1a1a6; }
+.cover h1 { font: 300 clamp(30px, 4.4vw, 60px)/1.15 var(--display); letter-spacing: -.02em; color: var(--white); }
+html[data-lang=fa] .cover h1 { letter-spacing: 0; line-height: 1.5; }
+.toc ol { columns: 3; column-gap: clamp(20px, 4vw, 56px); counter-reset: c; }
+.toc li { break-inside: avoid; counter-increment: c; border-top: 1px solid var(--rule); }
+.toc a { display: flex; gap: 14px; padding: 12px 0; font-size: 15px; color: var(--ink2); transition: color .2s; }
+.toc a:hover { color: var(--ink); }
+.toc a::before { content: counter(c, decimal-leading-zero); font: 300 13px/1.9 var(--display); color: var(--grey); }
+html[data-lang=fa] .toc a::before { content: counter(c, persian); }
+
+/* figures with numbered notes */
+.notes { display: grid; gap: 10px; counter-reset: n; margin-top: 20px; }
+.notes li { counter-increment: n; display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 15px; color: var(--ink2); }
+.notes li::before { content: counter(n); display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--guide); border-radius: 50%; font: 500 12px/1 'Inter', sans-serif; color: var(--ink); }
+
+/* tables of facts */
+.spec { display: grid; grid-template-columns: minmax(120px, 1fr) 3fr; font-size: 15.5px; }
+.spec > * { padding: 13px 0; border-top: 1px solid var(--rule); }
+.spec dt { color: var(--ink2); padding-inline-end: 16px; } .spec dd { color: var(--ink); }
+
+/* do and don't */
+.do, .dont { font-size: 15px; display: flex; gap: 10px; align-items: baseline; margin-top: 12px; color: var(--ink2); }
+.do::before, .dont::before { flex: none; font: 600 11px/1 'Inter', sans-serif; letter-spacing: .08em; padding: 4px 7px; border-radius: 3px; position: relative; top: -1px; }
+.do::before { content: 'YES'; background: var(--ink); color: var(--bg); } .dont::before { content: 'NO'; border: 1px solid var(--guide); color: var(--ink2); }
+html[data-lang=fa] .do::before { content: 'آری'; font-family: 'Vazirmatn'; letter-spacing: 0; } html[data-lang=fa] .dont::before { content: 'نه'; font-family: 'Vazirmatn'; letter-spacing: 0; }
+
+/* colour */
+.swatches { display: grid; grid-template-columns: 2.2fr 1.6fr 1fr 1fr .6fr; gap: 10px; }
+.sw { border-radius: 6px; padding: 18px; min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; font-size: 13px; line-height: 1.55; }
+.sw b { font: 400 19px/1.3 var(--display); display: block; } .sw .lat { opacity: .8; }
+.bars { display: flex; height: 54px; border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); }
+
+/* type specimens */
+.spec-type { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; grid-template-columns: 1fr 2.4fr; gap: 20px 40px; align-items: baseline; }
+.spec-type .big { font-size: clamp(30px, 4.6vw, 64px); line-height: 1.25; }
+.scale > div { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--rule); }
+.scale small { font-size: 13px; color: var(--ink2); }
+
+/* pictures */
+.shot { border-radius: 6px; overflow: hidden; background: var(--tile); }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+figcaption { font-size: 13.5px; color: var(--ink2); margin-top: 10px; }
+.frames { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; }
+.frames .shot { aspect-ratio: 16 / 10; grid-column: span 4; } .frames .wide { grid-column: span 8; aspect-ratio: auto; } .frames .tall { grid-column: span 4; grid-row: span 2; aspect-ratio: auto; }
+.shelf { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.shelf figure { flex: 0 1 auto; min-width: 0; } .shelf img { height: var(--h, 300px); width: auto; border-radius: 6px; border: 1px solid var(--rule); }
+.browser { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #1c1c1f; }
+.browser::before { content: ''; display: block; height: 30px; background: radial-gradient(circle at 18px 15px, #3a3a3d 5px, transparent 6px), radial-gradient(circle at 36px 15px, #3a3a3d 5px, transparent 6px), radial-gradient(circle at 54px 15px, #3a3a3d 5px, transparent 6px); }
+.phone { width: min(250px, 100%); border-radius: 34px; overflow: hidden; border: 7px solid #1c1c1f; outline: 1px solid var(--line); background: #000; }
+
+/* mock-ups drawn in the page: every size is in cqw so they scale with their box */
+.card { position: relative; container-type: inline-size; overflow: hidden; border-radius: 6px; }
+.card > * { position: absolute; margin: 0; max-width: none; }
+.card .d { font-family: var(--display); font-weight: 300; line-height: 1.12; letter-spacing: -.02em; }
+html[data-lang=fa] .card .d { letter-spacing: 0; line-height: 1.5; }
+.card .t { color: var(--ink2); line-height: 1.5; }
+.card img.fr { object-fit: cover; }
+.card .shade { background: linear-gradient(to bottom, rgba(10,10,11,0), rgba(10,10,11,.9)); }
+pre { margin: 0; white-space: pre-wrap; font: 400 14px/1.75 'Inter', 'Vazirmatn', sans-serif; background: var(--tile); border-radius: 6px; padding: 22px; color: var(--ink); direction: ltr; text-align: left; overflow-wrap: anywhere; }
+
+/* motion demo */
+.demo { height: 200px; }
+.demo .wm { display: flex; align-items: baseline; gap: .12em; font: 300 clamp(40px, 6vw, 72px)/1 var(--display); direction: ltr; }
+.demo .wm span { animation: write 5s var(--ease) infinite both; } .demo .wm i { animation: arrive 5s var(--ease) infinite both; }
+@keyframes write { 0% { opacity: 0; transform: translateY(.18em); } 14%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes arrive { 0%, 20% { opacity: 0; transform: translateX(-.5em) rotate(45deg) scale(.4); } 34%, 86% { opacity: 1; transform: rotate(45deg); } 100% { opacity: 0; transform: rotate(45deg); } }
+
+.check li { display: grid; grid-template-columns: 22px 1fr; gap: 14px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--rule); }
+.check li::before { content: ''; width: 9px; height: 9px; border: 1.5px solid var(--ink2); transform: rotate(45deg); position: relative; top: -1px; }
+
+@media (max-width: 860px) {
+  .cols { grid-template-columns: repeat(var(--n-m, 1), minmax(0, 1fr)); } .toc ol { columns: 2; }
+  .swatches { grid-template-columns: 1fr 1fr; } .sw { min-height: 150px; }
+  .spec-type { grid-template-columns: 1fr; } .scale > div { grid-template-columns: 1fr; gap: 4px; }
+  .frames .shot, .frames .wide, .frames .tall { grid-column: span 6; aspect-ratio: 16 / 10; grid-row: auto; }
+  .shelf img { height: calc(var(--h, 300px) * .62); }
+}
+@media (max-width: 520px) { .toc ol { columns: 1; } .spec { grid-template-columns: 1fr; } .spec dt { border-top: 1px solid var(--rule); padding-bottom: 0; } .spec dd { border-top: 0; padding-top: 2px; } .bar span { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .demo .wm span, .demo .wm i { animation: none; } }
+@media print { .bar { display: none; } }
+</style>
+<script>
+(function () {
+  var root = document.documentElement, saved = null;
+  try { saved = localStorage.getItem('bible-lang'); } catch (e) {}
+  window.setLang = function (l) { root.setAttribute('data-lang', l); root.lang = l; root.dir = l === 'fa' ? 'rtl' : 'ltr'; };
+  setLang(saved || (/^fa/i.test(navigator.language || '') ? 'fa' : 'en'));
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('#lang-toggle')) return;
+    var l = root.getAttribute('data-lang') === 'fa' ? 'en' : 'fa'; setLang(l);
+    try { localStorage.setItem('bible-lang', l); } catch (err) {}
+  });
+})();
+</script>
+
+<div class="bar">
+  <a href="#top" aria-label="Jostujoo"><span class="fa" style="color:#fff">{{mark:wordmark-fa}}</span><span class="en" style="color:#fff">{{mark:wordmark-en}}</span></a>
+  <span>[[کتاب برند · نسخهٔ ۴||Brand bible · version 4]]</span>
+  <button id="lang-toggle" type="button"><span class="fa">English</span><span class="en">فارسی</span></button>
+</div>
+
+<header class="cover g-black" id="top"><div class="wrap" style="display:contents">
+  <div class="wrap"><p style="font-size:14px;color:#a1a1a6">[[کتاب برند||Brand bible]]</p></div>
+  <div class="wrap">{{mark:lockup}}</div>
+  <div class="wrap"><div class="row">
+    <h1>[[آنچه یافت می‌نشود، می‌سازیم||We make what cannot be found]]{{dot}}</h1>
+    <p>[[استودیوی فیلم هوش مصنوعی · نسخهٔ ۴ · آذر ۱۴۰۵||AI film studio · Version 4 · December 2026]]</p>
+  </div></div>
+</div></header>
+
+<nav class="band g-black toc" aria-label="Contents" style="padding-top:0"><div class="wrap"><ol>
+  <li><a href="#idea">[[ایده||The idea]]</a></li>
+  <li><a href="#name">[[نام||The name]]</a></li>
+  <li><a href="#studio">[[استودیو||The studio]]</a></li>
+  <li><a href="#logo">[[لوگو||The logo]]</a></li>
+  <li><a href="#build">[[ساختار لوگو||Construction]]</a></li>
+  <li><a href="#colour">[[رنگ||Colour]]</a></li>
+  <li><a href="#type">[[حروف||Type]]</a></li>
+  <li><a href="#dot">[[نقطه در کار||The Dot at work]]</a></li>
+  <li><a href="#image">[[فیلم و تصویر||Film and image]]</a></li>
+  <li><a href="#voice">[[لحن||Voice]]</a></li>
+  <li><a href="#layout">[[صفحه‌آرایی||Layout]]</a></li>
+  <li><a href="#website">[[وب‌سایت||Website]]</a></li>
+  <li><a href="#instagram">[[اینستاگرام||Instagram]]</a></li>
+  <li><a href="#youtube">[[یوتیوب||YouTube]]</a></li>
+  <li><a href="#x">[[ایکس||X]]</a></li>
+  <li><a href="#titles">[[تیتراژ و عنوان||Titles and credits]]</a></li>
+  <li><a href="#deck">[[ارائه و اوراق||Deck and stationery]]</a></li>
+  <li><a href="#motion">[[حرکت||Motion]]</a></li>
+  <li><a href="#files">[[فایل‌ها و فهرست نهایی||Files and checklist]]</a></li>
+</ol></div></nav>
