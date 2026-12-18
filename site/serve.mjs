@@ -10,6 +10,13 @@ createServer(async (req, res) => {
   let p = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
   let f = join(ROOT, p);
   try { if ((await stat(f)).isDirectory()) f = join(f, 'index.html'); } catch { res.writeHead(404); return res.end('not found'); }
-  try { const b = await readFile(f); res.writeHead(200, { 'Content-Type': TYPES[extname(f)] || 'application/octet-stream' }); res.end(b); }
-  catch { res.writeHead(404); res.end('not found'); }
+  try {
+    const b = await readFile(f), type = TYPES[extname(f)] || 'application/octet-stream', m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (m) {                                                   // byte ranges, so a video can be seeked
+      const end = m[2] ? Math.min(+m[2], b.length - 1) : b.length - 1, start = m[1] ? +m[1] : b.length - +m[2];
+      res.writeHead(206, { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${start}-${end}/${b.length}`, 'Content-Length': end - start + 1 });
+      return res.end(b.subarray(start, end + 1));
+    }
+    res.writeHead(200, { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Content-Length': b.length }); res.end(b);
+  } catch { res.writeHead(404); res.end('not found'); }
 }).listen(port, () => console.log(`Jostujoo site on http://localhost:${port}`));

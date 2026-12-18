@@ -87,7 +87,7 @@ function render(mode, lang, page) {
     : `<link rel="canonical" href="${SITE_URL}${urlOf(lang, page)}">` + LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE_URL}${urlOf(l, page)}">`).join('') +
       `<link rel="alternate" hreflang="x-default" href="${SITE_URL}${urlOf('en', page)}">`;
   const meta = `<meta name="description" content="${desc}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">` +
-    `<meta property="og:image" content="${SITE_URL}/media/reel/poster.jpg"><meta property="og:type" content="website"><meta name="theme-color" content="#0A0A0B">`;
+    `<meta property="og:image" content="${SITE_URL}/media/og.jpg"><meta property="og:type" content="website"><meta name="theme-color" content="#0A0A0B">`;
   const fonts = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}">`;
   const dir = lang === 'fa' ? 'rtl' : 'ltr';
   if (mode === 'site') {

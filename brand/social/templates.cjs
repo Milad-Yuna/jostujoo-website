@@ -1,4 +1,4 @@
-// Jostujoo social templates: Instagram, YouTube and X (identity v4).
+// Jostujoo social templates: Instagram, YouTube, X, TikTok and Facebook (identity v4).
 //
 // Each entry below becomes one upload-ready file in export/. To make a new post, copy an entry, change the file name,
 // the words and the frame, and run:   node brand/social/render.cjs        (needs Playwright)
@@ -159,5 +159,58 @@ add('x/post-quote.jpg', { w: 1600, h: 900 }, 'white',
   d(`گفت آنکه یافت می‌نشود،<br>آنم آرزوست${stop}`, 'left:8cqw;right:8cqw;top:11cqw;font-size:5.6cqw;text-align:center;line-height:1.75', true) +
   t('“What cannot be found is what I long for.”', 'left:8cqw;right:8cqw;top:35cqw;font-size:1.9cqw;text-align:center') +
   cap('Rumi · Divan-e Shams', 'left:8cqw;right:8cqw;bottom:5.6cqw;text-align:center;font-size:1.2cqw'));
+
+// ---------- TikTok ----------
+// 1080 × 1920. TikTok lays its buttons over the right 14% and its caption over the bottom 22%, and the profile grid
+// shows only the middle of a cover, so words stay in the left-centre of the picture.
+add('tiktok/avatar.png', { w: 720, h: 720 }, 'black', avatar);
+
+add('tiktok/cover-film.jpg', ST, 'black',
+  frame('man', [0, 0, 100, H916], [62, 40]) + shade([0, 70, 100, 70]) + `<i style="${box([0, 139.9, 100, H916 - 139.9])}background:rgba(10,10,11,.92)"></i>` +
+  cap('Short film', `left:${M}cqw;top:103cqw;color:#fff;font-size:2.3cqw`) +
+  d(`The Shadow${stop}`, `left:${M}cqw;right:16cqw;top:108cqw;font-size:12cqw;font-weight:400;color:#fff`));
+
+add('tiktok/cover-making.jpg', ST, 'black',
+  cap('How it was made', `left:${M}cqw;top:40cqw;font-size:2.3cqw`) +
+  d(`Making The Falcon${stop}`, `left:${M}cqw;right:20cqw;top:47cqw;font-size:12.6cqw;font-weight:400`) +
+  frame('falconer', [M, 96, 78, 44], [38, 50], 'border-radius:.8cqw'));
+
+add('tiktok/cover-series.jpg', ST, 'black',
+  cap('Studio notes', `left:${M}cqw;top:40cqw;font-size:2.3cqw`) +
+  d('02', `left:${M - .6}cqw;top:46cqw;font-size:40cqw;line-height:1`) +
+  d(`Light comes first${stop}`, `left:${M}cqw;right:20cqw;top:98cqw;font-size:10cqw;font-weight:400`));
+
+add('tiktok/end-card.jpg', ST, 'black',
+  d('What are you looking for?', `left:${M}cqw;right:18cqw;top:52cqw;font-size:13cqw`) +
+  t('Follow for the next film.', `left:${M}cqw;top:104cqw;font-size:3.7cqw`) +
+  mark('lockup', `left:${M}cqw;top:122cqw;width:52cqw`));
+
+// ---------- Facebook ----------
+add('facebook/avatar.png', { w: 720, h: 720 }, 'black', avatar);
+
+// 1640 × 924. Desktop shows a wide strip and phones a taller one, so everything sits in the middle 1280 × 600.
+add('facebook/cover.jpg', { w: 1640, h: 924 }, 'black',
+  mark('lockup', 'left:27cqw;top:23.4cqw;width:46cqw') +
+  t('We make what cannot be found. · آنچه یافت می‌نشود، می‌سازیم.', 'left:20cqw;right:20cqw;top:32.6cqw;font-size:1.5cqw;text-align:center'));
+
+// 1200 × 630: the picture a link to the website shows when it is shared (also used as the site's share image).
+add('facebook/post-link.jpg', { w: 1200, h: 630 }, 'black',
+  frame('road', [50, 0, 50, 52.5], [70, 50]) + `<i style="${box([50, 0, 22, 52.5])}background:linear-gradient(to right, var(--black), rgba(10,10,11,0))"></i>` +
+  mark('wordmark-en', 'left:6cqw;top:6cqw;width:15cqw') +
+  d(`We make what cannot be found${stop}`, 'left:6cqw;width:46cqw;top:16.5cqw;font-size:6.2cqw') +
+  t('AI film studio', 'left:6cqw;bottom:5.6cqw;font-size:1.9cqw'));
+
+add('facebook/post-frame.jpg', IG, 'black', frame('man', [0, 0, 100, H45], [60, 30]));
+
+add('facebook/post-announcement.jpg', IG, 'black',
+  mark('wordmark-en', `left:${M}cqw;top:${M}cqw;width:19cqw`) +
+  d(`New film${stop}`, `left:${M}cqw;right:${M}cqw;top:44cqw;font-size:18cqw`) +
+  t('Friday, 21:00 Tehran · On our YouTube channel', `left:${M}cqw;right:${M}cqw;top:71cqw;font-size:3.4cqw`));
+
+// 1920 × 1005: the cover of an event, such as a premiere.
+add('facebook/event-cover.jpg', { w: 1920, h: 1005 }, 'black',
+  frame('cinema', [0, 0, 100, 52.35], [50, 46]) + shade([0, 18, 100, 34.35]) +
+  cap('Premiere · Friday 21:00', 'left:5cqw;bottom:15cqw;color:#fff;font-size:1.5cqw') +
+  d(`The Last Screening${stop}`, 'left:5cqw;bottom:4.4cqw;font-size:8cqw;font-weight:400;color:#fff'));
 
 module.exports = { TEMPLATES: T };

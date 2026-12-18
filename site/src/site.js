@@ -229,7 +229,7 @@
     // where the shape gathers: beside the words on a wide screen, on a stage above them on a narrow one
     const region = () => {
       const wide = W > 900, side = W * (rtl ? .27 : .73);
-      if (wide && mode !== 'contact') return { cx: side, cy: H * .54, w: W * .4, h: Math.min(H * .5, 300) };
+      if (wide && mode !== 'contact' && mode !== 'lost') return { cx: side, cy: H * .54, w: W * .4, h: Math.min(H * .5, 300) };
       return { cx: wide ? side : W / 2, cy: wide ? 158 : 150, w: Math.min(W * (wide ? .4 : .8), 560), h: 118 };
     };
     const text = (str) => (o, r) => {

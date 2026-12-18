@@ -326,6 +326,11 @@ html[dir=rtl] .form select { background-position: left 2px center; }
 .rv [data-rv].in { opacity: 1; transform: none; }
 
 /* ---------------------------------------------------------------- small screens */
+/* on a tablet the waiting panels are narrow, so their names run down the strip like the spine of a book */
+@media (min-width: 601px) and (max-width: 1000px) {
+  .panel:not(.on) .panel-txt { padding-inline: 0; justify-items: center; }
+  .panel:not(.on) .panel-txt b { writing-mode: vertical-rl; white-space: nowrap; }
+}
 @media (max-width: 900px) {
   .page-head { padding-top: 236px; }      /* room above the words for the field's shape */
 }
