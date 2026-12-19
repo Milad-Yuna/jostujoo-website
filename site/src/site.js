@@ -68,13 +68,35 @@
     } else reel.querySelector('.reel-meta').classList.add('bare');
   }
 
-  /* ---- the casting wall: the faces appear, the eye jumps from one to another, and one is chosen ---- */
+  /* ---- the casting wall: the actors appear, the eye jumps from one to another, and one is chosen. After that any face
+     can be chosen: its own picture loads, the Dot moves to it, and it grows from whichever side keeps it inside the wall ---- */
   const wall = document.querySelector('[data-wall]');
   if (wall) {
-    const foot = wall.parentElement.querySelector('.wall-foot'), settle = () => { wall.classList.add('done'); if (foot) foot.classList.add('done'); };
+    const foot = wall.parentElement.querySelector('.wall-foot'), cells = [...wall.children], settle = () => { wall.classList.add('done'); if (foot) foot.classList.add('done'); };
+    const place = (cell) => {                                 // measured in layout, so it holds while the face is enlarged
+      const x = cell.offsetLeft, y = cell.offsetTop, w = cell.offsetWidth, h = cell.offsetHeight, room = 1.7;
+      cell.style.transformOrigin = (x < w * room ? '0%' : wall.clientWidth - x - w < w * room ? '100%' : '50%') + ' '
+        + (y < h * room ? '0%' : wall.clientHeight - y - h < h * room ? '100%' : '50%');
+    };
+    addEventListener('resize', () => { const f = wall.querySelector('.found'); if (f) place(f); });
+    const choose = (cell) => {
+      const was = wall.querySelector('.found'); place(cell);
+      was.classList.remove('found'); was.classList.add('was'); setTimeout(() => was.classList.remove('was'), 900);
+      cell.classList.remove('was'); cell.append(was.querySelector('.dot')); cell.classList.add('found');
+      if (foot) foot.classList.add('picked');
+    };
+    wall.addEventListener('click', (e) => {
+      const cell = e.target.closest('.cell');
+      if (!cell || !wall.classList.contains('done') || cell.classList.contains('found') || cell.dataset.busy) return;
+      if (cell.querySelector('img')) return choose(cell);
+      const img = new Image(); img.alt = ''; cell.dataset.busy = '1';
+      img.onload = () => { delete cell.dataset.busy; cell.prepend(img); choose(cell); };
+      img.onerror = () => { delete cell.dataset.busy; };
+      img.src = wall.dataset.full + String(cells.indexOf(cell) + 1).padStart(3, '0') + '.jpg';
+    });
     if (reduce || !('IntersectionObserver' in window)) settle();
     else {
-      const cells = [...wall.children], found = wall.querySelector('.found'), LOOKS = 28;
+      const found = wall.querySelector('.found'), LOOKS = 28;
       wall.classList.remove('done'); wall.classList.add('hide');
       const io = new IntersectionObserver((es) => {
         if (!es[0].isIntersecting) return; io.disconnect();

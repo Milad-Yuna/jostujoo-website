@@ -9,10 +9,12 @@ its foot: one segment per shot, a counter and a running timecode. The site is bu
 makes moving pictures with AI:
 
 - **Logo sting** on a first visit to the home page: the name, then the Dot, then the curtain lifts.
-- **From a sentence to a frame:** a sentence is typed and its location resolves out of noise, coarse to fine. There are
-  fifteen, each really generated from the sentence shown.
-- **The casting wall:** 192 generated faces, and the one that was chosen, marked by the Dot. A line under it says that
-  none is a real person.
+- **Any location, from one sentence:** the offer to a filmmaker whose location is too far or too expensive. A sentence
+  is typed and its location resolves out of noise, coarse to fine. There are fifteen, each really generated from the
+  sentence shown.
+- **The casting wall:** "Audition hundreds. Choose one." 192 generated actors; one is chosen and marked by
+  the Dot, then the visitor can choose any face, which loads its own picture and grows in place. A line under the wall
+  says that none is a real person.
 - **The work list:** large titles; the frame of the one you are on comes up behind the list.
 - **The field:** a few thousand particles behind every page head. They gather into the name (Studio), a play mark
   (Work), a question mark and then whatever the visitor writes (Contact), or a 404 that falls apart.
@@ -65,8 +67,9 @@ All in `src/pages.mjs`, each in both languages:
 
 - `MAKE`: the five "what we make" panels (a frame id, a name, one line).
 - `GEN`: the sentences of the sentence-to-frame demo, each with its picture in `media/gen/<id>.jpg`.
-- `WALL` and `wall()`: the casting wall. The faces are one sheet, `media/wall/faces.jpg` (24 across, 8 down), and the
-  chosen one is `media/wall/found.jpg`. The originals are in `../brand/casting/` and `../brand/locations/`.
+- `WALL` and `wall()`: the casting wall. The wall shows one sheet, `media/wall/faces.jpg` (24 across, 8 down); a
+  chosen face loads `media/wall/f/NNN.jpg`. Both are cut from `../brand/casting/` by `tools/make_wall.py`. The
+  locations' originals are in `../brand/locations/`.
 - `HOME_WORKS` (in `src/works.mjs`): the titles in the home page's work list.
 
 The shapes the particles make on each page are in `SHAPES` in `src/site.js`.

@@ -8,12 +8,13 @@
 - **Website**: Not live yet. Built in this repository (`jostujoo-website`).
 
 ## Audience
-- **Primary Audience**: Persian speakers first (Iran and the diaspora), then the world. (1) Brands and agencies, especially Persian-founded or Persian-market brands in Iran and diaspora hubs (Dubai, Toronto, Los Angeles, London, Istanbul, Hamburg), plus global brands that want a distinctive visual language. (2) Musicians and labels who need music videos. (3) Viewers of the studio's original films and series, especially second-generation diaspora and Persian-speaking audiences worldwide.
+- **Primary Audience**: Persian speakers first (Iran and the diaspora), then the world. (1) Brands and agencies, especially Persian-founded or Persian-market brands in Iran and diaspora hubs (Dubai, Toronto, Los Angeles, London, Istanbul, Hamburg), plus global brands that want a distinctive visual language. (2) Musicians and labels who need music videos. (3) Filmmakers and producers whose film needs a location or a cast they cannot reach or afford. (4) Viewers of the studio's original films and series, especially second-generation diaspora and Persian-speaking audiences worldwide.
 - **Key Problem**: Live-action production is slow and expensive and can't reach impossible worlds. Typical AI video looks generic, glossy and placeless, and it garbles Persian script. Representations of Iran swing between news-cycle politics and orientalist cliché.
 - **Their Language**: "something that looks like home and like the future", "not another AI look", "Nowruz / Yalda campaign", "music video on an indie budget", "stories my grandmother told", "Persian that isn't broken"
 
 ## Positioning
 - **Differentiation**: An AI film studio with the polish of a technology company and the taste of a film house, whose eye comes from the region: its faces, places and light. Uses AI as a camera, not a trick. Human-directed, natively bilingual, open about where AI was used.
+- **Offers to filmmakers** (home page): "Any location you want, from one sentence" (too far, too expensive or outside the budget: write it, we build it, you shoot inside it) · "Audition hundreds. Choose one" (the face, age and makeup you want; every actor is generated and the site says so). هر لوکیشنی که بخواهید، با یک جمله · از صدها بازیگر تست بگیرید. یکی را انتخاب کنید.
 - **Competitors**: Promise (gen-AI studio, Hollywood/VC-backed), Asteria (AI studio built around licensed-data models), Secret Level (AI-assisted commercials for global brands), traditional production houses in Tehran, Dubai and Istanbul, and freelance AI creators or in-house teams using generation tools directly.
 - **Market Position**: Premium niche. Culturally specific, director-led.
 

@@ -77,20 +77,21 @@ const question = (c) => `
 </div></section>`;
 
 /* ---------------------------------------------------------------- home */
-// The casting wall: 192 faces, every one generated, and the one that was chosen. The faces come from a single sheet
-// (media/wall/faces.jpg, 24 across and 8 down, made by Higgsfield Soul 2.0; see brand/source/gen_requests.py).
+// The casting wall: 192 actors, every one generated. One is chosen for you, then you can choose your own. The wall shows a
+// single sheet (media/wall/faces.jpg, 24 across and 8 down); a chosen face loads its own picture from media/wall/f/.
+// Made by Higgsfield Soul 2.0 (brand/source/gen_requests.py), cut by tools/make_wall.py.
 const WALL = { count: 192, cols: 24, rows: 8, found: 77 };
 function wall(c) {
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   return Array.from({ length: WALL.count }, (_, i) => {
     const d = (rnd() * 1.1).toFixed(2), x = ((i % WALL.cols) / (WALL.cols - 1) * 100).toFixed(2), y = (Math.floor(i / WALL.cols) / (WALL.rows - 1) * 100).toFixed(2);
     return i === WALL.found
-      ? `<span class="cell found" style="--d:${d}s"><img src="${c.asset('media/wall/found.jpg')}" alt="" loading="lazy"><i class="dot"></i></span>`
+      ? `<span class="cell found" style="--d:${d}s;background-position:${x}% ${y}%"><img src="${c.asset(`media/wall/f/${String(i + 1).padStart(3, '0')}.jpg`)}" alt="" loading="lazy"><i class="dot"></i></span>`
       : `<span class="cell" style="--d:${d}s;background-position:${x}% ${y}%"></span>`;
   }).join('');
 }
 
-// From a sentence to a frame. Every picture in media/gen/ was generated (Higgsfield Soul 2.0) from a prompt that opens with
+// Any location, from one sentence. Every picture in media/gen/ was generated (Higgsfield Soul 2.0) from a prompt that opens with
 // its English sentence below; the Persian is the same sentence written natively. Prompts: brand/source/gen_requests.py.
 const GEN = [
   ['bathhouse', ['حمام', 'Bathhouse'], 'حمامی فیروزه‌ای، خالی. یک ستون نور از سقف روی آب افتاده است.', 'A turquoise bathhouse, empty. One shaft of daylight falls from the dome onto the water.'],
@@ -114,15 +115,19 @@ function gen(c) {
   const items = GEN.map(([id, title, fa, en]) => ({ p: t(fa, en), src: asset(`media/gen/${id}.jpg`), fx: .5, fy: .5, t: t(...title), k: t('لوکیشن', 'Location') }));
   const f = items[0];
   return `
-<section class="band black gen" data-gen='${JSON.stringify(items).replace(/'/g, '&#39;')}' data-writing="${t('در حال نوشتن', 'Writing')}" data-making="${t('در حال ساختن', 'Generating')}" data-ready="${t('قاب آماده است', 'Frame ready')}">
+<section class="band black gen" data-gen='${JSON.stringify(items).replace(/'/g, '&#39;')}' data-writing="${t('در حال نوشتن', 'Writing')}" data-making="${t('در حال ساختن', 'Generating')}" data-ready="${t('لوکیشن آماده است', 'Location ready')}">
   <div class="wrap">
-    <h2 class="display wds">${rise(t('با یک جمله شروع می‌شود', 'It starts with a sentence'), true)}</h2>
+    <div class="intro offer">
+      <h2 class="display wds">${rise(t('هر لوکیشنی که بخواهید، با یک جمله', 'Any location you want, from one sentence'), true)}</h2>
+      <p class="lede">${t('لوکیشنی که در سر دارید یا دور است، یا گران، یا اصلاً در بودجه نمی‌گنجد. آن را در یک جمله بنویسید. ما می‌سازیمش و شما در آن فیلم‌برداری می‌کنید. قطب شمال باشد یا خاور دور، فرقی نمی‌کند.',
+        'The location you have in mind is too far, too expensive, or simply outside the budget. Write it in one sentence. We build it, and you shoot inside it. The North Pole or the Far East, it makes no difference.')}</p>
+    </div>
     <div class="gen-in">
       <div>
-        <p class="eyebrow">${t('جمله', 'The sentence')}</p>
+        <p class="eyebrow">${t('جملهٔ شما', 'Your sentence')}</p>
         <p class="gen-prompt"><span class="typed">${f.p}</span><i class="caret" aria-hidden="true"></i></p>
-        <p class="gen-state" aria-hidden="true"><span>${t('قاب آماده است', 'Frame ready')}</span><i></i><b></b></p>
-        <p class="gen-note">${t('چند ثانیه بعد یک قاب داریم. کار اصلی تازه از این‌جا شروع می‌شود.', 'A few seconds later there is a frame. That is where the real work begins.')}</p>
+        <p class="gen-state" aria-hidden="true"><span>${t('لوکیشن آماده است', 'Location ready')}</span><i></i><b></b></p>
+        <p class="gen-note">${t('بدون پرواز، بدون مجوز، بدون انتظار برای هوا.', 'No flight, no permit, no waiting for the weather.')}</p>
       </div>
       <div>
         <div class="gen-frame"><img src="${f.src}" alt="" style="object-position:${f.fx * 100}% ${f.fy * 100}%"><canvas aria-hidden="true"></canvas></div>
@@ -175,16 +180,16 @@ export function home(c) {
 ${couplet(c)}
 ${gen(c)}
 <section class="band white"><div class="wrap">
-  <div class="intro">
-    <h2 class="display wds">${rise(t('صدها چهره را می‌گردیم تا یکی را پیدا کنیم', 'We look at hundreds of faces to find the one'))}</h2>
-    <p class="lede">${t('ماشین در یک ساعت هزار چهره پیشنهاد می‌دهد. فقط یکی از آن‌ها جایش در فیلم است. تصمیم یعنی همین.',
-      'A machine can offer a thousand faces in an hour. Only one of them belongs in the film. This is what a decision looks like.')}</p>
+  <div class="intro offer">
+    <h2 class="display wds">${stack(t(['از صدها بازیگر تست بگیرید.', 'یکی را انتخاب کنید'], ['Audition hundreds.', 'Choose one']), true)}</h2>
+    <p class="lede">${t('انتخاب بازیگر هفته‌ها وقت می‌برد. این‌جا صدها بازیگر در یک بعدازظهر برای نقش شما تست می‌دهند، با همان چهره، همان سن و همان گریمی که می‌خواهید. همه مثل بازیگر حرفه‌ای آمادهٔ نقش‌اند. شما فقط انتخاب می‌کنید.',
+      'Casting takes weeks. Here, hundreds of actors read for your part in one afternoon, with the face, the age and the makeup you want. Each is ready for the role, like a professional. All you do is choose.')}</p>
   </div>
   <style>.wall .cell:not(.found) { background-image: url(${asset('media/wall/faces.jpg')}); }</style>
-  <div class="wall done" data-wall aria-hidden="true">${wall(c)}</div>
+  <div class="wall done" data-wall data-full="${asset('media/wall/f')}/" aria-hidden="true">${wall(c)}</div>
   <div class="wall-foot">
-    <p class="wall-status" aria-hidden="true"><span class="s1">${t(`در جستجو میان ${faNum(WALL.count)} چهره`, `Looking at ${WALL.count} faces`)}</span><span class="s2">${t('یکی انتخاب شد', 'One chosen')}</span></p>
-    <p class="wall-note">${t('همهٔ این چهره‌ها را هوش مصنوعی ساخته است. هیچ‌کدام آدم واقعی نیست.', 'Every face here was generated by AI. None is a real person.')}</p>
+    <p class="wall-status" aria-hidden="true"><span class="s1">${t(`در حال تست از ${faNum(WALL.count)} بازیگر`, `Auditioning ${WALL.count} actors`)}</span><span class="s2">${t('یکی انتخاب شد', 'One chosen')}<span class="hint"> · ${t('حالا شما انتخاب کنید', 'Now choose your own')}</span></span><span class="s3">${t('انتخاب شما', 'Your choice')}</span></p>
+    <p class="wall-note">${t('همهٔ این بازیگران را هوش مصنوعی ساخته است. هیچ‌کدام آدم واقعی نیست.', 'Every actor here was generated by AI. None is a real person.')}</p>
   </div>
 </div></section>
 
