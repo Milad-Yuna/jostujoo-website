@@ -11,6 +11,7 @@ left its letter and waits at the end of the word, in red. It never goes back.
 | [`pdf/`](pdf/) | The same book as PDF, one file per language |
 | [`logo/`](logo/) | The logo: `lockup` (both names meeting at the Dot), `lockup-stacked`, `wordmark-fa`, `wordmark-en`, `dot`, each on black and on white, plus `favicon.svg` and the `avatar-*` profile pictures |
 | [`frames/`](frames/) | Ten sample frames at full quality |
+| [`locations/`](locations/) · [`casting/`](casting/) | The fifteen locations and 192 faces generated for the website (Higgsfield Soul 2.0; prompts in `source/gen_requests.py`, choices in `source/gen_selection.json`) |
 | [`social/`](social/) | Instagram, YouTube, X, TikTok and Facebook templates (`templates.cjs`) and upload-ready files in `export/` |
 | [`mock/`](mock/) | Screenshots of the website used in the bible |
 | [`tokens.css`](tokens.css) · [`tokens.json`](tokens.json) | Colours, type, spacing and motion as variables |

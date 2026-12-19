@@ -26,7 +26,7 @@
 ## Values & Mission
 - **Promises**: A person chooses every frame · We say how it was made · A real face or voice only with written consent · No machine-written Persian ships
 - **Vision**: To be the best AI film studio in the Middle East, and to make the films people said could not be made.
-- **Mission**: We make films with AI, in Persian and English, for clients and for ourselves. A person chooses and directs every frame, and the credits say where AI was used.
+- **Mission**: We make films in Persian and English, for clients and for ourselves. AI makes the pictures; a person chooses and directs every frame, and the credits say where AI was used.
 
 ## Brand Architecture
 - **Jostujoo** is one brand. The v2 divisions (Kargah, Pardeh, Naqsheh) are retired.
@@ -34,7 +34,8 @@
 
 ## Messaging
 - **Master tagline**: We make what cannot be found. · آنچه یافت می‌نشود، می‌سازیم.
-- **One-line intro**: We make films with AI. Good ones. · با هوش مصنوعی فیلم می‌سازیم. فیلم خوب.
+- **Headline (home, second screen)**: A film is a decision, twenty-four times a second. AI makes the pictures. We make the decisions. · فیلم یعنی تصمیم، بیست و چهار بار در ثانیه. تصویر با هوش مصنوعی، تصمیم با ما.
+- **Short form (bios, captions, one-line intro)**: AI makes the pictures. We make the decisions. · تصویر با هوش مصنوعی، تصمیم با ما.
 - **Closing question**: What are you looking for? · دنبال چه می‌گردید؟
 
 ## Identity v4 (summary; full spec in `brand/`)

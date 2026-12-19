@@ -68,22 +68,26 @@
     } else reel.querySelector('.reel-meta').classList.add('bare');
   }
 
-  /* ---- the wall of frames: the takes appear, a few are looked at, and the chosen one is found ---- */
+  /* ---- the casting wall: the faces appear, the eye jumps from one to another, and one is chosen ---- */
   const wall = document.querySelector('[data-wall]');
-  if (wall && !reduce && 'IntersectionObserver' in window) {
-    const cells = [...wall.children], found = wall.querySelector('.found');
-    wall.classList.remove('done'); wall.classList.add('hide');
-    const io = new IntersectionObserver((es) => {
-      if (!es[0].isIntersecting) return; io.disconnect();
-      wall.classList.add('go'); wall.classList.remove('hide');
-      let n = 0, last = null;
-      const look = setInterval(() => {
-        if (last) last.classList.remove('scan');
-        if (++n > 16) { clearInterval(look); wall.classList.remove('go'); wall.classList.add('done'); return; }
-        last = n === 16 ? found : cells[Math.floor(Math.random() * cells.length)]; last.classList.add('scan');
-      }, 150 + 1400 / 16);
-    }, { threshold: .45 });
-    io.observe(wall);
+  if (wall) {
+    const foot = wall.parentElement.querySelector('.wall-foot'), settle = () => { wall.classList.add('done'); if (foot) foot.classList.add('done'); };
+    if (reduce || !('IntersectionObserver' in window)) settle();
+    else {
+      const cells = [...wall.children], found = wall.querySelector('.found'), LOOKS = 28;
+      wall.classList.remove('done'); wall.classList.add('hide');
+      const io = new IntersectionObserver((es) => {
+        if (!es[0].isIntersecting) return; io.disconnect();
+        wall.classList.add('go'); wall.classList.remove('hide');
+        let n = 0, last = null;
+        setTimeout(() => { const look = setInterval(() => {
+          if (last) last.classList.remove('scan');
+          if (++n > LOOKS) { clearInterval(look); wall.classList.remove('go'); settle(); return; }
+          last = n === LOOKS ? found : cells[Math.floor(Math.random() * cells.length)]; last.classList.add('scan');
+        }, 105); }, 900);
+      }, { threshold: .4 });
+      io.observe(wall);
+    }
   }
 
   /* ---- the work list: the title you point at, focus or scroll to the middle of the screen brings its frame behind the list ---- */
@@ -135,7 +139,7 @@
       if (nw / nh > br) { sh = nh; sw = sh * br; sx = (nw - sw) * fx; sy = 0; } else { sw = nw; sh = sw / br; sx = 0; sy = (nh - sh) * fy; }
       const tiny = document.createElement('canvas'), tx = tiny.getContext('2d', { willReadFrequently: true }), t0 = performance.now();
       (function step(now) {
-        const k = Math.min(1, (now - t0) / ms), cols = Math.max(4, Math.round(4 + Math.pow(k, 2.6) * bw / 2.5));
+        const k = Math.min(1, Math.max(0, (now - t0) / ms)), cols = Math.max(4, Math.round(4 + Math.pow(k, 2.6) * bw / 2.5));   // a frame can be stamped just before t0
         tiny.width = cols; tiny.height = Math.max(3, Math.round(cols / br));
         tx.drawImage(img, sx, sy, sw, sh, 0, 0, tiny.width, tiny.height);
         const amp = Math.pow(1 - k, 1.5) * 230;

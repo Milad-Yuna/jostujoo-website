@@ -139,6 +139,11 @@ html[dir=rtl] .link:hover::after { transform: translateX(-4px); }
 /* the opening statement: headline on one side, the explanation on the other */
 .intro { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(24px, 5vw, 96px); align-items: end; margin-bottom: clamp(44px, 6vw, 88px); }
 .intro .lede { margin-top: 0; font-size: clamp(17px, 1.5vw, 21px); }
+/* a longer headline set on its own lines, with the explanation under it */
+.ln { display: block; }
+.intro.stack { grid-template-columns: 1fr; gap: clamp(24px, 3.2vw, 44px); align-items: start; }
+.intro.stack .display { font-size: clamp(31px, 5.6vw, 84px); }
+.intro.stack .lede { max-width: 36em; font-size: clamp(17px, 1.6vw, 22px); }
 
 /* what we make: tall film panels. The open one is wide, the others wait as strips. */
 .panels { display: flex; gap: clamp(6px, .8vw, 12px); height: clamp(440px, 74vh, 780px); }
@@ -188,6 +193,8 @@ html[dir=rtl] .gen-state i { background: linear-gradient(to left, var(--white) v
 .gen-frame img, .gen-frame canvas, .tile-pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .gen-frame img { object-fit: cover; transition: opacity .5s; }
 .gen-frame.blank img { opacity: 0; }
+.gen-meta { transition: opacity .4s; }
+.gen-frame.blank + .gen-meta { opacity: 0; }   /* the name of the place arrives with its picture, never before */
 .gen-frame canvas, .tile-pic canvas { opacity: 0; transition: opacity .45s; image-rendering: pixelated; }
 .making > canvas { opacity: 1; transition: none; }
 .tile-pic { position: relative; }
@@ -200,23 +207,26 @@ html[dir=rtl] .gen-state i { background: linear-gradient(to left, var(--white) v
 .chip.on { background: var(--white); border-color: var(--white); color: var(--black); }
 .tile[hidden] { display: none; }
 
-/* the wall of frames: many takes of one shot, and the one that was chosen */
-.wall { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(3px, .5vw, 7px); }
-.cell { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 3px; background: var(--mist); transition: opacity .7s var(--ease), filter .7s var(--ease), transform .9s var(--ease); }
-.cell img { width: 100%; height: 100%; object-fit: cover; }
+/* the casting wall: 192 generated faces from one sheet, and the one that was chosen */
+.wall { display: grid; grid-template-columns: repeat(24, 1fr); gap: clamp(2px, .32vw, 5px); }
+.cell { position: relative; aspect-ratio: 3 / 4; border-radius: 2px; background-color: var(--mist); background-size: 2400% 800%; transition: opacity .7s var(--ease), filter .7s var(--ease), transform .9s var(--ease); }
+.cell img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
 .cell.found { z-index: 2; }
-.cell .dot { position: absolute; inset-inline-end: 9%; bottom: 7%; width: 13%; height: auto; aspect-ratio: 1; margin: 0; opacity: 0; transition: opacity .4s .5s; }
-.wall.hide .cell { opacity: 0; transform: scale(.92); }
+.cell .dot { position: absolute; inset-inline-end: 8%; bottom: 6%; width: 11%; height: auto; aspect-ratio: 1; margin: 0; opacity: 0; transition: opacity .4s .5s; }
+.wall.hide .cell { opacity: 0; transform: scale(.9); }
 .wall.go .cell { transition-delay: var(--d); }
-.wall .cell.scan { outline: 2px solid var(--black); outline-offset: -2px; }
-.wall.done .cell:not(.found) { opacity: .2; filter: grayscale(1); }
-.wall.done .cell.found { transform: scale(1.75); box-shadow: 0 0 0 4px var(--white); }
+.wall .cell.scan { z-index: 1; transform: scale(1.7); outline: 1.5px solid var(--black); transition-duration: .12s; }
+.wall.done .cell:not(.found) { opacity: .22; filter: grayscale(1); }
+.wall.done .cell.found { transform: scale(3.5); box-shadow: 0 0 0 1px var(--white); }
 .wall.done .cell .dot { opacity: 1; }
-.wall-status { margin-top: 20px; font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--on-light-2); }
+.wall-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-top: 22px; }
+.wall-status { font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--on-light-2); }
 html[lang=fa] .wall-status { letter-spacing: 0; font-size: 15px; }
-.wall-status .s2, .wall.done + .wall-status .s1 { display: none; }
-.wall.done + .wall-status .s2 { display: inline; color: var(--on-light); }
+.wall-status .s2 { display: none; }
 .wall-status .s1::after { content: '…'; }
+.wall-foot.done .s1 { display: none; }
+.wall-foot.done .s2 { display: inline; color: var(--on-light); }
+.wall-note { font-size: 13px; color: var(--on-light-2); }
 
 /* the work list: big titles, and behind them the frame of the one you are on */
 .works { position: relative; overflow: hidden; isolation: isolate; }
@@ -331,6 +341,9 @@ html[dir=rtl] .form select { background-position: left 2px center; }
   .panel:not(.on) .panel-txt { padding-inline: 0; justify-items: center; }
   .panel:not(.on) .panel-txt b { writing-mode: vertical-rl; white-space: nowrap; }
 }
+@media (max-width: 1000px) {
+  .wall { grid-template-columns: repeat(16, 1fr); }
+}
 @media (max-width: 900px) {
   .page-head { padding-top: 236px; }      /* room above the words for the field's shape */
 }
@@ -350,9 +363,9 @@ html[dir=rtl] .form select { background-position: left 2px center; }
   .hero-in { padding-bottom: 104px; }
   .hero .sub, .reel-time { display: none; }
   .reel-meta { gap: 12px; }
-  .wall { grid-template-columns: repeat(6, 1fr); }
+  .wall { grid-template-columns: repeat(12, 1fr); }
   .gen-prompt, html[lang=fa] .gen-prompt { min-height: 6.2em; }
-  .wall.done .cell.found { transform: scale(1.5); }
+  .wall.done .cell.found { transform: scale(4.2); }
   .work-row { grid-template-columns: 2.2em 1fr; }
   .work-row span { grid-column: 2; text-align: start; margin-top: -6px; }
   .tiles, .form .pair { grid-template-columns: 1fr; }

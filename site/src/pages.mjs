@@ -15,8 +15,8 @@ export const TITLES = {
 };
 export const NAMES = { work: ['کارها', 'Work'], studio: ['استودیو', 'Studio'], contact: ['تماس', 'Contact'] };
 export const DESC = {
-  home: ['جستجو با هوش مصنوعی فیلم می‌سازد: فیلم تبلیغاتی، فیلم برند، موزیک‌ویدیو و فیلم کوتاه. آنچه یافت می‌نشود، می‌سازیم.',
-         'Jostujoo makes films with AI: commercials, brand films, music videos and short films. We make what cannot be found.'],
+  home: ['جستجو فیلم تبلیغاتی، فیلم برند، موزیک‌ویدیو و فیلم کوتاه می‌سازد. تصویر با هوش مصنوعی، تصمیم با ما.',
+         'Commercials, brand films, music videos and short films by Jostujoo. AI makes the pictures. We make the decisions.'],
   work: ['کارهای جستجو: فیلم تبلیغاتی، فیلم برند، موزیک‌ویدیو و فیلم کوتاه.', 'Work by Jostujoo: commercials, brand films, music videos and short films.'],
   studio: ['جستجو استودیوی فیلم هوش مصنوعی است. هر قاب را یک انسان کارگردانی می‌کند.', 'Jostujoo is an AI film studio. A person directs every frame.'],
   contact: ['فیلمی در سر دارید؟ به جستجو بگویید دنبال چه می‌گردید.', 'Have a film in mind? Tell Jostujoo what you are looking for.'],
@@ -28,6 +28,9 @@ const dot = '<i class="dot" aria-hidden="true"></i>';           // the Dot as th
 // A headline whose words rise into place one after another. `stop` ends it with the Dot, kept beside the last word.
 const rise = (s, stop = false) => { const ws = s.split(' '); return ws.map((w, i) =>
   `<span class="w" style="--i:${i}"><span>${w}${stop && i === ws.length - 1 ? dot : ''}</span></span>`).join(' '); };
+// The same, set on chosen lines: each item of the array is one line of the headline.
+const stack = (lines, stop = false) => { let i = 0; return lines.map((ln, k) => `<span class="ln">${ln.split(' ').map((w, j, ws) =>
+  `<span class="w" style="--i:${i++}"><span>${w}${stop && k === lines.length - 1 && j === ws.length - 1 ? dot : ''}</span></span>`).join(' ')}</span>`).join(' '); };
 const faNum = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const end = (s) => s.replace(/(\S+)$/, `<span class="nb">$1${dot}</span>`);   // the last word keeps its Dot beside it
 
@@ -74,30 +77,41 @@ const question = (c) => `
 </div></section>`;
 
 /* ---------------------------------------------------------------- home */
-// The wall of frames: 48 takes of one shot, each a little different, and the one that was chosen.
-// Deterministic, so every build gives the same wall.
+// The casting wall: 192 faces, every one generated, and the one that was chosen. The faces come from a single sheet
+// (media/wall/faces.jpg, 24 across and 8 down, made by Higgsfield Soul 2.0; see brand/source/gen_requests.py).
+const WALL = { count: 192, cols: 24, rows: 8, found: 77 };
 function wall(c) {
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const N = 48, FOUND = 31, src = c.asset('media/frames/s/woman.jpg');
-  return Array.from({ length: N }, (_, i) => {
-    if (i === FOUND) return `<span class="cell found" style="--d:${(rnd() * 1.1).toFixed(2)}s"><img src="${src}" alt="" loading="lazy"><i class="dot"></i></span>`;
-    const hue = Math.round(rnd() * 34 - 17), sat = (0.6 + rnd() * 0.75).toFixed(2), lit = (0.72 + rnd() * 0.5).toFixed(2);
-    const zoom = (1.02 + rnd() * 1.0).toFixed(2), x = Math.round(10 + rnd() * 80), y = Math.round(5 + rnd() * 60), flip = rnd() > 0.5 ? -1 : 1;
-    return `<span class="cell" style="--d:${(rnd() * 1.1).toFixed(2)}s"><img src="${src}" alt="" loading="lazy" style="filter:hue-rotate(${hue}deg) saturate(${sat}) brightness(${lit});transform:scale(${flip * zoom}, ${zoom});object-position:${x}% ${y}%"></span>`;
+  return Array.from({ length: WALL.count }, (_, i) => {
+    const d = (rnd() * 1.1).toFixed(2), x = ((i % WALL.cols) / (WALL.cols - 1) * 100).toFixed(2), y = (Math.floor(i / WALL.cols) / (WALL.rows - 1) * 100).toFixed(2);
+    return i === WALL.found
+      ? `<span class="cell found" style="--d:${d}s"><img src="${c.asset('media/wall/found.jpg')}" alt="" loading="lazy"><i class="dot"></i></span>`
+      : `<span class="cell" style="--d:${d}s;background-position:${x}% ${y}%"></span>`;
   }).join('');
 }
 
-// From a sentence to a frame: the demo on the home page types one of these and "generates" its frame.
+// From a sentence to a frame. Every picture in media/gen/ was generated (Higgsfield Soul 2.0) from a prompt that opens with
+// its English sentence below; the Persian is the same sentence written natively. Prompts: brand/source/gen_requests.py.
 const GEN = [
-  ['road', 'مردی کنار ماشینی قرمز، وسط کویر نمک. ظهر. تا چشم کار می‌کند، هیچ.', 'A man beside a red car on a salt flat. Noon. Nothing else for miles.'],
-  ['falconer', 'بازداری روی تپهٔ شنی، پرنده تازه نشسته. آسمانِ آبیِ تند.', 'A falconer on a dune, the bird just landing. A hard blue sky.'],
-  ['pomegranate', 'دستی با نیمهٔ یک انار، جلوی دیواری صورتی. نورِ ظهر.', 'A hand holding half a pomegranate against a pink wall. Midday light.'],
-  ['cinema', 'زنی تنها در سینمایی قرمز. آپارات هنوز روشن است.', 'A woman alone in a red cinema. The projector is still running.'],
-  ['singer', 'خواننده‌ای پشت میکروفون قدیمی، چشم‌ها بسته. دیوار سبزآبی.', 'A singer at an old microphone, eyes closed. A teal wall.'],
+  ['bathhouse', ['حمام', 'Bathhouse'], 'حمامی فیروزه‌ای، خالی. یک ستون نور از سقف روی آب افتاده است.', 'A turquoise bathhouse, empty. One shaft of daylight falls from the dome onto the water.'],
+  ['rooftops', ['بادگیرها', 'Wind towers'], 'پشت‌بام‌های شهری کویری در گرگ‌ومیش. بادگیرها روی آسمان نیلی، و فقط یک پنجره روشن.', 'The rooftops of a desert city at dusk. Wind towers against an indigo sky, and one window lit.'],
+  ['kaluts', ['کلوت‌ها', 'Kaluts'], 'کویری از قلعه‌های شنی، هنگام طلوع. سایه‌ها بلند، و هیچ ردپایی نیست.', 'A desert of sand castles at sunrise. Long shadows, and not one footprint.'],
+  ['forest', ['جادهٔ جنگلی', 'Forest road'], 'جاده‌ای میان جنگلی کهن، در مه. دو چراغ، آن دورها.', 'A road through an old forest in fog. Two headlights, far away.'],
+  ['redshore', ['ساحل سرخ', 'Red shore'], 'ساحلی از خاک سرخ، کنار دریایی فیروزه‌ای. ظهر است و هیچ‌کس نیست.', 'A beach of red earth beside a turquoise sea. Noon, and nobody.'],
+  ['stairwell', ['راه‌پله', 'Stairwell'], 'راه‌پلهٔ آپارتمانی قدیمی در تهران. آفتاب عصر از پشت شیشه‌های رنگی.', 'The stairwell of an old apartment block in Tehran. Afternoon sun through coloured glass.'],
+  ['orchard', ['باغ انار', 'Orchard'], 'باغ انار، آخر پاییز. انارها روی شاخه ترک خورده‌اند. مه.', 'A pomegranate orchard at the end of autumn. The fruit has split on the branch. Mist.'],
+  ['citydawn', ['تهران، سپیده‌دم', 'Tehran, dawn'], 'تهران، سپیده‌دم، از روی بام. کوه سفید است و شهر هنوز خواب.', 'Tehran at dawn, seen from a rooftop. The mountains are white and the city is still asleep.'],
+  ['caravanserai', ['کاروانسرا', 'Caravanserai'], 'حیاط کاروانسرایی در شب. یک آتش، و همهٔ ستاره‌ها.', 'The courtyard of a caravanserai at night. One fire, and all the stars.'],
+  ['pool', ['استخر', 'The pool'], 'استخری خالی در چلهٔ تابستان. دیوارهای آبی، و یک صندلی سفید.', 'An empty swimming pool in midsummer. Sky-blue walls and one white chair.'],
+  ['mirrorhall', ['تالار آینه', 'Mirror hall'], 'تالاری با هزار آینه. یک شمع کافی است.', 'A hall of a thousand mirrors. One candle is enough.'],
+  ['dyeyard', ['رنگرزی', 'Dye yard'], 'حیاط یک رنگرزی. کلاف‌ها را آویخته‌اند تا خشک شوند: قرمز، زعفرانی، نیلی.', "A dyer's yard. The wool hangs to dry: crimson, saffron, indigo."],
+  ['canyon', ['تنگه', 'Canyon'], 'دره‌ای به باریکی یک راهرو. نور، روزی یک ساعت به آن می‌رسد.', 'A canyon as narrow as a corridor. The light comes in for one hour a day.'],
+  ['harbour', ['بندر', 'Harbour'], 'بندری در خلیج فارس، دمِ غروب. لنج‌های چوبی، و آبی به رنگ مس.', 'A harbour on the Gulf at dusk. Wooden boats, and water the colour of copper.'],
+  ['station', ['آخرین ایستگاه', 'Last station'], 'آخرین پمپ‌بنزین پیش از کویر. چراغ‌هایش هنوز روشن است.', 'The last petrol station before the desert. The lights are still on.'],
 ];
 function gen(c) {
   const { t, asset } = c;
-  const items = GEN.map(([id, fa, en]) => { const w = byId[id]; return { p: t(fa, en), src: asset(`media/frames/${id}.jpg`), fx: w.focus[0], fy: w.focus[1], t: t(...w.title), k: t(...w.kind) }; });
+  const items = GEN.map(([id, title, fa, en]) => ({ p: t(fa, en), src: asset(`media/gen/${id}.jpg`), fx: .5, fy: .5, t: t(...title), k: t('لوکیشن', 'Location') }));
   const f = items[0];
   return `
 <section class="band black gen" data-gen='${JSON.stringify(items).replace(/'/g, '&#39;')}' data-writing="${t('در حال نوشتن', 'Writing')}" data-making="${t('در حال ساختن', 'Generating')}" data-ready="${t('قاب آماده است', 'Frame ready')}">
@@ -112,7 +126,7 @@ function gen(c) {
       </div>
       <div>
         <div class="gen-frame"><img src="${f.src}" alt="" style="object-position:${f.fx * 100}% ${f.fy * 100}%"><canvas aria-hidden="true"></canvas></div>
-        <p class="tile-meta gen-meta"><b>${f.t}</b><span>${f.k} · ${t('قاب نمونه', 'Sample frame')}</span></p>
+        <p class="tile-meta gen-meta"><b>${f.t}</b><span>${f.k} · ${t('ساخته‌شده از همین جمله', 'Made from this sentence')}</span></p>
       </div>
     </div>
   </div>
@@ -150,10 +164,11 @@ export function home(c) {
 </section>
 
 <section class="band black"><div class="wrap">
-  <div class="intro">
-    <h2 class="display wds">${rise(t('با هوش مصنوعی فیلم می‌سازیم. فیلم خوب', 'We make films with AI. Good ones'), true)}</h2>
-    <p class="lede">${t('از تبلیغ سی‌ثانیه‌ای تا فیلم کوتاه. هوش مصنوعی را مثل دوربین به کار می‌بریم، نه مثل ترفند، و هر قاب را یک انسان کارگردانی می‌کند.',
-      'From a thirty-second commercial to a short film. We use AI the way others use a camera, not as a trick, and a person directs every frame.')}</p>
+  <div class="intro stack">
+    <h2 class="display wds">${stack(t(['فیلم یعنی تصمیم،', 'بیست و چهار بار در ثانیه.', 'تصویر با هوش مصنوعی،', 'تصمیم با ما'],
+      ['A film is a decision,', 'twenty-four times a second.', 'AI makes the pictures.', 'We make the decisions']), true)}</h2>
+    <p class="lede">${t('از تبلیغ سی‌ثانیه‌ای تا فیلم کوتاه، هوش مصنوعی را مثل دوربین به کار می‌بریم، نه مثل ترفند. هیچ قابی به پرده راه نمی‌یابد مگر آنکه انسانی کارگردانی‌اش کرده باشد.',
+      'From a thirty-second commercial to a short film, we use AI the way others use a camera, not as a trick. No frame reaches the screen until a person has directed it.')}</p>
   </div>
   ${make(c)}
 </div></section>
@@ -161,12 +176,16 @@ ${couplet(c)}
 ${gen(c)}
 <section class="band white"><div class="wrap">
   <div class="intro">
-    <h2 class="display wds">${rise(t('صدها قاب را می‌گردیم تا یکی را پیدا کنیم', 'We search hundreds of frames to find the one'))}</h2>
-    <p class="lede">${t('ماشین در یک ساعت هزار تصویر می‌سازد. انتخاب آن یکی که جایش در فیلم است، کار ماست، و آن را انسان انجام می‌دهد.',
-      'A machine can make a thousand pictures in an hour. Choosing the one that belongs in the film is the work, and a person does it.')}</p>
+    <h2 class="display wds">${rise(t('صدها چهره را می‌گردیم تا یکی را پیدا کنیم', 'We look at hundreds of faces to find the one'))}</h2>
+    <p class="lede">${t('ماشین در یک ساعت هزار چهره پیشنهاد می‌دهد. فقط یکی از آن‌ها جایش در فیلم است. تصمیم یعنی همین.',
+      'A machine can offer a thousand faces in an hour. Only one of them belongs in the film. This is what a decision looks like.')}</p>
   </div>
+  <style>.wall .cell:not(.found) { background-image: url(${asset('media/wall/faces.jpg')}); }</style>
   <div class="wall done" data-wall aria-hidden="true">${wall(c)}</div>
-  <p class="wall-status" aria-hidden="true"><span class="s1">${t('در جستجو', 'Searching')}</span><span class="s2">${t('پیدا شد', 'Found')}</span></p>
+  <div class="wall-foot">
+    <p class="wall-status" aria-hidden="true"><span class="s1">${t(`در جستجو میان ${faNum(WALL.count)} چهره`, `Looking at ${WALL.count} faces`)}</span><span class="s2">${t('یکی انتخاب شد', 'One chosen')}</span></p>
+    <p class="wall-note">${t('همهٔ این چهره‌ها را هوش مصنوعی ساخته است. هیچ‌کدام آدم واقعی نیست.', 'Every face here was generated by AI. None is a real person.')}</p>
+  </div>
 </div></section>
 
 <section class="band black works" id="work" data-works>
@@ -204,8 +223,8 @@ export function studio(c) {
   return `
 <header class="band black page-head">${field('studio')}<div class="wrap">
   <h1 class="display xl load">${rise(t('استودیو', 'Studio'), true)}</h1>
-  <p class="lede">${t('جستجو استودیوی فیلم هوش مصنوعی است. از تبلیغ سی‌ثانیه‌ای تا فیلم کوتاه، هر قاب را یک انسان کارگردانی می‌کند.',
-    'Jostujoo is an AI film studio. From a thirty-second commercial to a short film, a person directs every frame.')}</p>
+  <p class="lede">${t('جستجو استودیوی فیلم هوش مصنوعی است. به فارسی و انگلیسی فیلم می‌سازیم، هم به سفارش مشتری و هم برای خودمان.',
+    'Jostujoo is an AI film studio. We work in Persian and English, on commissions and on films of our own.')}</p>
 </div></header>
 
 <section class="band white"><div class="wrap">
