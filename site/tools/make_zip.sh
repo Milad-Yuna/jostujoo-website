@@ -7,7 +7,7 @@ R="$(cd "$(dirname "$0")/../.." && pwd)"; OUT="$(realpath -m "${1:-jostujoo-webs
 T="$(mktemp -d)"; K="$T/jostujoo-website"; mkdir -p "$K/source/site" "$K/source/brand/source" "$K/source/brand/logo" "$K/source/.github/workflows"
 node "$R/site/build.mjs" > /dev/null
 cp "$R/site/START-HERE.txt" "$K/"; cp -r "$R/site/dist" "$K/ready-to-upload"
-(cd "$R/site" && cp -r README.md build.mjs serve.mjs package.json src tools media "$K/source/site/")
+(cd "$R/site" && cp -r README.md build.mjs serve.mjs package.json src tools media fonts "$K/source/site/")
 cp "$R/brand/source/marks.json" "$K/source/brand/source/"; cp "$R/brand/logo/favicon.svg" "$K/source/brand/logo/"
 cp "$R/.github/workflows/publish.yml" "$K/source/.github/workflows/"
 find "$K" -name '__pycache__' -prune -exec rm -rf {} +

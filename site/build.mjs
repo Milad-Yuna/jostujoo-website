@@ -15,7 +15,13 @@ const marks = JSON.parse(brand('source/marks.json'));
 const CSS = read('src/site.css');
 const JS = read('src/site.js');
 const FAVICON = brand('logo/favicon.svg');
-const FONTS = 'https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500&family=Inter:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600&display=swap';
+// The fonts live with the site (fonts/, fetched once by tools/fetch_fonts.mjs), so no visitor depends on another
+// company's server to see the right letters. `faces(dir)` writes their @font-face rules for files found under `dir`.
+const FACES = JSON.parse(read('fonts/fonts.json'));
+const faces = (dir) => FACES.map((f) => `@font-face { font-family: '${f.family}'; font-style: normal; font-weight: ${f.weight}; font-display: swap; ` +
+  `src: url(${dir}${f.file}) format('woff2'); unicode-range: ${f.range}; }`).join('\n') + '\n';
+// The two files a page cannot be read without are asked for at once: the headline and text faces of its language.
+const FIRST = { en: ['alexandria-latin.woff2', 'inter-latin.woff2'], fa: ['alexandria-arabic.woff2', 'vazirmatn-arabic.woff2'] };
 const PAGES = ['home', 'work', 'studio', 'contact', 'lost'];
 const LANGS = ['en', 'fa'];
 const SITE_URL = 'https://jostujoo.studio';   // placeholder until the domain is connected
@@ -88,7 +94,8 @@ function render(mode, lang, page) {
       `<link rel="alternate" hreflang="x-default" href="${SITE_URL}${urlOf('en', page)}">`;
   const meta = `<meta name="description" content="${desc}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">` +
     `<meta property="og:image" content="${SITE_URL}/media/og.jpg"><meta property="og:type" content="website"><meta name="theme-color" content="#0A0A0B">`;
-  const fonts = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}">`;
+  const fontDir = c.asset('assets/fonts') + '/';
+  const fonts = FIRST[lang].map((f) => `<link rel="preload" href="${fontDir}${f}" as="font" type="font/woff2" crossorigin>`).join('');
   const dir = lang === 'fa' ? 'rtl' : 'ltr';
   if (mode === 'site') {
     // English pages send a visitor to the Persian twin when they chose Persian before, or on a first visit from a Persian browser.
@@ -101,7 +108,7 @@ function render(mode, lang, page) {
   }
   const setRoot = `<script>document.documentElement.lang="${lang}";document.documentElement.dir="${dir}";document.documentElement.classList.add("no-js");${STING}</script>`;
   const favicon = `<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(FAVICON.trim())}">`;
-  const inner = `${meta}${favicon}${fonts}<style>${CSS}</style>${setRoot}${body}<script>${JS}</script>`;
+  const inner = `${meta}${favicon}${fonts}<style>${faces(fontDir)}${CSS}</style>${setRoot}${body}<script>${JS}</script>`;
   if (fileOf(mode, lang, page) === 'index.html') {     // review link entry page: the host adds the document shell
     return `<title>Jostujoo Website</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${inner}\n`;
   }
@@ -116,9 +123,9 @@ for (const mode of ['site', 'preview']) {
     writeFileSync(f, render(mode, lang, page));
   }
   if (existsSync(join(HERE, 'media'))) cpSync(join(HERE, 'media'), join(out, 'media'), { recursive: true });
+  cpSync(join(HERE, 'fonts'), join(out, 'assets/fonts'), { recursive: true, filter: (f) => !f.endsWith('.json') });
   if (mode === 'site') {
-    mkdirSync(join(out, 'assets'), { recursive: true });
-    writeFileSync(join(out, 'assets/site.css'), CSS); writeFileSync(join(out, 'assets/site.js'), JS);
+    writeFileSync(join(out, 'assets/site.css'), faces('fonts/') + CSS); writeFileSync(join(out, 'assets/site.js'), JS);
     writeFileSync(join(out, 'favicon.svg'), FAVICON);
     writeFileSync(join(out, '.nojekyll'), '');
   }

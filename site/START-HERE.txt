@@ -28,8 +28,8 @@ JOSTUJOO · WEBSITE
 
 بعد از هر تغییر، سایت را دوباره بسازید و محتوای source/site/dist را بارگذاری کنید.
 
-فونت‌ها از Google Fonts خوانده می‌شوند، پس بازدیدکننده برای دیدن فونت درست
-باید به آن دسترسی داشته باشد.
+فونت‌ها همراه خودِ سایت‌اند (در پوشهٔ assets/fonts). سایت هیچ چیزی را از سرور
+دیگری نمی‌خواند.
 
 
 ENGLISH
@@ -61,5 +61,5 @@ Still placeholders, to change before it goes public
 
 After any change, build the site again and upload what is inside source/site/dist.
 
-The fonts are loaded from Google Fonts, so a visitor needs to reach it to see
-the right letters.
+The fonts travel with the site (in assets/fonts). The site loads nothing from
+any other server.

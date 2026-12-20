@@ -36,6 +36,7 @@ node serve.mjs dist     # http://localhost:4321
 | `src/site.css` | Layout and type, from the brand tokens |
 | `src/site.js` | The reel and its timeline, the particle field, picture generation, the wall, the work list, the panels, the player and the form |
 | `media/reel/` | `reel.mp4` (wide), `reel-vertical.mp4` (phones held upright) and their posters |
+| `fonts/` | The three fonts as WOFF2 with their licences, fetched once by `tools/fetch_fonts.mjs`. The site serves them itself (`assets/fonts/`) and loads nothing from any other server |
 | `media/frames/` | The frames at web size, made by `tools/make_media.py` |
 | `START-HERE.txt` · `tools/make_zip.sh` | The note that goes in the website zip, and the script that makes the zip (`ready-to-upload/` and `source/`) |
 | `media/gen/` · `media/wall/` | The generated locations of the sentence demo, and the sheet of faces for the casting wall |
