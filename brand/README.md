@@ -10,6 +10,7 @@ left its letter and waits at the end of the word, in red. It never goes back.
 | [`brand-bible.html`](brand-bible.html) | The brand bible, in Persian and English (open in a browser; needs the folders beside it) |
 | [`pdf/`](pdf/) | The same book as PDF, one file per language |
 | [`logo/`](logo/) | The logo: `lockup` (both names meeting at the Dot), `lockup-stacked`, `wordmark-fa`, `wordmark-en`, `dot`, each on black and on white, plus `favicon.svg` and the `avatar-*` profile pictures. PNG copies with a clear background are in `logo/png/` |
+| [`fonts/web/`](fonts/web/) | The three fonts as WOFF2 with their licences, read by `brand-bible.html` so that it loads nothing from any other server (copied from `../site/fonts/` at each build) |
 | [`frames/`](frames/) | Ten sample frames at full quality |
 | [`locations/`](locations/) · [`casting/`](casting/) | The fifteen locations and 192 faces generated for the website (Higgsfield Soul 2.0; prompts in `source/gen_requests.py`, choices in `source/gen_selection.json`) |
 | [`social/`](social/) | Instagram, YouTube, X, TikTok and Facebook templates (`templates.cjs`) and upload-ready files in `export/` |

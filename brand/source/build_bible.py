@@ -2,14 +2,18 @@
 
     python3 build_bible.py ../brand-bible.html        (needs fonts/Alexandria-300.ttf: run fetch_fonts.sh once)
 
+The book carries its own fonts: the WOFF2 files in ../fonts/web/, the same ones the website serves (site/fonts/, fetched
+by site/tools/fetch_fonts.mjs). Each build copies them across, so the page loads nothing from any other server.
+
 Template syntax, kept deliberately small:
   [[فارسی||English]]      a string written twice, natively; the page shows the one for its language
   [[فارسی||English]]{{dot}}   the same, ending in the Dot (kept on the line of the last word)
   {{mark:lockup}}         a logo from marks.json, drawn in the current ground's text colour, the Dot in red
   {{fig:anatomy-fa}}      a diagram drawn here from the logo's real geometry (see FIGURES)
   {{n:fa-width}}          a number measured from the artwork (see NUMBERS)
+  {{fonts}}               the @font-face rules for the files in ../fonts/web/
 """
-import os, re, sys, json
+import os, re, sys, json, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_logo import word, FA, EN, D, H, EN_SCALE, dia, num
 
@@ -106,8 +110,18 @@ DOTEL = '<i class="dot" aria-hidden="true"></i>'
 def end(s): return re.sub(r'(\S+)\s*$', lambda m: f'<span class="nb">{m.group(1)}{DOTEL}</span>', s, count=1)
 def two(fa, en): return f'<span class="fa" lang="fa">{fa}</span><span class="en" lang="en">{en}</span>'
 
+def fonts():
+    """@font-face rules for the book's own font files. They are copied from the website's when that folder is here."""
+    web = os.path.join(HERE, '..', 'fonts', 'web'); site = os.path.join(HERE, '..', '..', 'site', 'fonts')
+    if os.path.isdir(site):
+        shutil.rmtree(web, ignore_errors=True); shutil.copytree(site, web)
+    faces = json.load(open(os.path.join(web, 'fonts.json'), encoding='utf8'))
+    return '\n'.join(f"@font-face {{ font-family: '{f['family']}'; font-style: normal; font-weight: {f['weight']}; font-display: swap; "
+                     f"src: url(fonts/web/{f['file']}) format('woff2'); unicode-range: {f['range']}; }}" for f in faces)
+
 def build():
     html = ''.join(open(os.path.join(HERE, 'bible', p), encoding='utf8').read() for p in PARTS)
+    html = html.replace('{{fonts}}', fonts())
     html = re.sub(r'<p class="no">(\d+)</p>', lambda m: f'<p class="no">{both(m.group(1))}</p>', html)      # chapter numbers in each language's digits
     html = re.sub(r'\{\{mark:([\w-]+)\}\}', lambda m: mark(m.group(1)), html)
     html = re.sub(r'\{\{fig:([\w-]+)\}\}', lambda m: FIGURES[m.group(1)](), html)

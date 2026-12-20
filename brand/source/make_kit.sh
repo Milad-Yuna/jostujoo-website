@@ -6,7 +6,7 @@
 set -euo pipefail
 B="$(cd "$(dirname "$0")/.." && pwd)"; OUT="$(realpath -m "${1:-jostujoo-brand-kit.zip}")"
 T="$(mktemp -d)"; K="$T/jostujoo-brand-kit"; mkdir -p "$K/source" "$K/fonts"
-(cd "$B" && cp -r START-HERE.txt README.md brand-bible.html tokens.css tokens.json pdf logo frames locations casting mock social "$K/")
+(cd "$B" && cp -r START-HERE.txt README.md brand-bible.html tokens.css tokens.json pdf logo frames locations casting mock social fonts "$K/")
 (cd "$B/source" && cp -r bible ./*.py ./*.cjs ./*.sh ./*.json "$K/source/")
 cp "$B/../.agents/brand-context.md" "$K/"
 for spec in Alexandria:300 Alexandria:400 Vazirmatn:400 Vazirmatn:500 Inter:400 Inter:500; do

@@ -18,6 +18,7 @@ JOSTUJOO · BRAND KIT · identity v4
                       اندازهٔ هر فایل در social/README.md آمده است.
   fonts/              سه فونت برند: Alexandria برای تیتر، Vazirmatn برای متن فارسی،
                       Inter برای متن انگلیسی. هر سه رایگان‌اند (مجوز OFL، کنار فونت‌ها).
+                      پوشهٔ fonts/web/ را نسخهٔ مرورگرِ کتاب برند می‌خواند؛ جابه‌جایش نکنید.
   frames/             ده قاب نمونه با کیفیت کامل.
   locations/          پانزده لوکیشنی که برای وب‌سایت ساخته شد.
   casting/            ۱۹۲ بازیگری که برای وب‌سایت ساخته شد. همه ساختهٔ هوش مصنوعی‌اند
@@ -59,6 +60,7 @@ Everything needed to use the Jostujoo brand is in this kit.
                       YouTube description template. Sizes are listed in social/README.md.
   fonts/              The three brand fonts: Alexandria for headlines, Vazirmatn for
                       Persian text, Inter for English text. All free (OFL licence, included).
+                      fonts/web/ is what the browser version of the bible reads; leave it in place.
   frames/             Ten sample frames at full quality.
   locations/          The fifteen locations generated for the website.
   casting/            The 192 actors generated for the website. Every one is AI-generated;

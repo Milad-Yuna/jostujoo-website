@@ -1,6 +1,6 @@
 // Saves the brand bible as PDF: brand/pdf/jostujoo-brand-bible-fa.pdf and -en.pdf.
 // Each band of the page (cover, each chapter) becomes one PDF page of its own height, so no figure is ever cut in two.
-//   node brand/source/make_pdf.cjs        (needs Playwright, Python with pypdf, and an internet connection for the fonts)
+//   node brand/source/make_pdf.cjs        (needs Playwright and Python with pypdf; the fonts are in brand/fonts/web/)
 const path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const BRAND = path.join(__dirname, '..'), OUT = path.join(BRAND, 'pdf'), TMP = path.join(OUT, '_parts'), W = 1300;
