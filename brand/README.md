@@ -9,7 +9,7 @@ left its letter and waits at the end of the word, in red. It never goes back.
 |---|---|
 | [`brand-bible.html`](brand-bible.html) | The brand bible, in Persian and English (open in a browser; needs the folders beside it) |
 | [`pdf/`](pdf/) | The same book as PDF, one file per language |
-| [`logo/`](logo/) | The logo: `lockup` (both names meeting at the Dot), `lockup-stacked`, `wordmark-fa`, `wordmark-en`, `dot`, each on black and on white, plus `favicon.svg` and the `avatar-*` profile pictures |
+| [`logo/`](logo/) | The logo: `lockup` (both names meeting at the Dot), `lockup-stacked`, `wordmark-fa`, `wordmark-en`, `dot`, each on black and on white, plus `favicon.svg` and the `avatar-*` profile pictures. PNG copies with a clear background are in `logo/png/` |
 | [`frames/`](frames/) | Ten sample frames at full quality |
 | [`locations/`](locations/) · [`casting/`](casting/) | The fifteen locations and 192 faces generated for the website (Higgsfield Soul 2.0; prompts in `source/gen_requests.py`, choices in `source/gen_selection.json`) |
 | [`social/`](social/) | Instagram, YouTube, X, TikTok and Facebook templates (`templates.cjs`) and upload-ready files in `export/` |
@@ -37,6 +37,8 @@ python3 brand/source/build_logo.py brand/logo     # logo files + source/marks.js
 node brand/social/render.cjs                      # social templates -> social/export/
 python3 brand/source/build_bible.py brand/brand-bible.html
 node brand/source/make_pdf.cjs                    # brand/pdf/*.pdf
+node brand/source/make_png.cjs                    # brand/logo/png/*.png
+bash brand/source/make_kit.sh kit.zip             # everything in one zip, with the fonts (see START-HERE.txt)
 ```
 
 The bible is written in `source/bible/*.html`; every string appears twice as `[[فارسی||English]]`.

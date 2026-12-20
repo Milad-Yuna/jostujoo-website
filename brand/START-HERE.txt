@@ -1,0 +1,84 @@
+JOSTUJOO · BRAND KIT · identity v4
+جستجو · بستهٔ برند · هویت نسخهٔ ۴
+
+
+فارسی
+=====
+
+هر چیزی که برای استفاده از برند جستجو لازم است در این بسته هست.
+
+  pdf/                کتاب برند، فارسی و انگلیسی. از این‌جا شروع کنید.
+  brand-bible.html    همان کتاب برای مرورگر، با دکمهٔ تغییر زبان.
+                      پوشه‌های کنارش را جابه‌جا نکنید؛ عکس‌هایش را از آن‌ها می‌خواند.
+  logo/               لوگو به‌صورت SVG. نسخهٔ PNG با پس‌زمینهٔ شفاف در logo/png/ است.
+                      on-black یعنی لوگوی سفید برای زمینهٔ تیره.
+                      on-white یعنی لوگوی مشکی برای زمینهٔ روشن.
+  social/export/      فایل‌های آماده برای اینستاگرام، یوتیوب، ایکس، تیک‌تاک و فیس‌بوک:
+                      چهل قالب، عکس پروفایل هر شبکه، و متن نمونهٔ توضیحات یوتیوب.
+                      اندازهٔ هر فایل در social/README.md آمده است.
+  fonts/              سه فونت برند: Alexandria برای تیتر، Vazirmatn برای متن فارسی،
+                      Inter برای متن انگلیسی. هر سه رایگان‌اند (مجوز OFL، کنار فونت‌ها).
+  frames/             ده قاب نمونه با کیفیت کامل.
+  locations/          پانزده لوکیشنی که برای وب‌سایت ساخته شد.
+  casting/            ۱۹۲ بازیگری که برای وب‌سایت ساخته شد. همه ساختهٔ هوش مصنوعی‌اند
+                      و هیچ‌کدام آدم واقعی نیست.
+  mock/               تصویرهای وب‌سایت که در کتاب برند آمده است.
+  tokens.css و tokens.json    رنگ‌ها، فونت‌ها و فاصله‌ها برای طراح و برنامه‌نویس.
+  brand-context.md    خلاصهٔ برند در یک صفحه، به انگلیسی. برای دادن به طراح،
+                      نویسنده یا ابزار هوش مصنوعی.
+  source/ و social/*.cjs      ابزارهایی که این فایل‌ها را می‌سازند (برای برنامه‌نویس).
+
+قاعده‌ها در یک نگاه
+
+  لوگو     نام، بدون یکی از نقطه‌هایش؛ نقطهٔ قرمز یک قدم جلوتر ایستاده است.
+           نقطهٔ تنها فقط جایی می‌آید که نام کنارش باشد (عکس پروفایل، آیکون).
+  رنگ      مشکی ‎#0A0A0B‎ · سفید · خاکستری روشن ‎#F5F5F3‎ · خاکستری ‎#86868B‎
+           قرمز ‎#FF3B1F‎ فقط برای نقطه است.
+  نقطه     در هر تصویر فقط یک نقطهٔ قرمز.
+  عکس      قاب فیلم همیشه تمام‌رنگ است و چیزی رویش نوشته نمی‌شود.
+  زبان     فارسی و انگلیسی هم‌ارزند و هر کدام از نو نوشته می‌شود، نه ترجمه.
+
+در این بسته نیست
+
+  وب‌سایت (هنوز ایمیل و شوریل واقعی ندارد) و هویت‌های قدیمی نسخهٔ ۱ تا ۳.
+
+
+ENGLISH
+=======
+
+Everything needed to use the Jostujoo brand is in this kit.
+
+  pdf/                The brand bible, in Persian and in English. Start here.
+  brand-bible.html    The same book for a browser, with a language switch.
+                      Keep the folders beside it; it reads its pictures from them.
+  logo/               The logo as SVG. PNG copies with a clear background are in logo/png/.
+                      "on-black" is the white logo, for dark backgrounds.
+                      "on-white" is the black logo, for light backgrounds.
+  social/export/      Upload-ready files for Instagram, YouTube, X, TikTok and Facebook:
+                      forty templates, a profile picture for each network, and a
+                      YouTube description template. Sizes are listed in social/README.md.
+  fonts/              The three brand fonts: Alexandria for headlines, Vazirmatn for
+                      Persian text, Inter for English text. All free (OFL licence, included).
+  frames/             Ten sample frames at full quality.
+  locations/          The fifteen locations generated for the website.
+  casting/            The 192 actors generated for the website. Every one is AI-generated;
+                      none is a real person.
+  mock/               The website pictures used in the brand bible.
+  tokens.css, tokens.json     Colours, type and spacing for designers and developers.
+  brand-context.md    The brand on one page. Hand it to a designer, a writer or an AI tool.
+  source/, social/*.cjs       The tools that build these files (for a developer).
+
+The rules at a glance
+
+  Logo      The name with one dot missing; the red Dot stands one step ahead of it.
+            The Dot alone is used only where the name is already beside it.
+  Colour    Black #0A0A0B · white · mist #F5F5F3 · grey #86868B.
+            Red #FF3B1F is for the Dot only.
+  The Dot   One red dot in view at a time.
+  Pictures  A film frame is always in full colour, with nothing printed on it.
+  Language  Persian and English are equals, each written natively, never translated.
+
+Not in this kit
+
+  The website (it still has a placeholder email and reel) and the earlier
+  identities, versions 1 to 3.
