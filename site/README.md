@@ -37,6 +37,7 @@ node serve.mjs dist     # http://localhost:4321
 | `src/site.js` | The reel and its timeline, the particle field, picture generation, the wall, the work list, the panels, the player and the form |
 | `media/reel/` | `reel.mp4` (wide), `reel-vertical.mp4` (phones held upright) and their posters |
 | `media/frames/` | The frames at web size, made by `tools/make_media.py` |
+| `START-HERE.txt` · `tools/make_zip.sh` | The note that goes in the website zip, and the script that makes the zip (`ready-to-upload/` and `source/`) |
 | `media/gen/` · `media/wall/` | The generated locations of the sentence demo, and the sheet of faces for the casting wall |
 | `media/og.jpg` | The picture shown when the site's address is shared (from `brand/social/export/facebook/post-link.jpg`) |
 | `tools/make_reel.py` | Cuts the stand-in reel from the still frames in `brand/frames/` |

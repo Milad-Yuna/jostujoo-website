@@ -1,0 +1,65 @@
+JOSTUJOO · WEBSITE
+جستجو · وب‌سایت
+
+
+فارسی
+=====
+
+  ready-to-upload/    خودِ وب‌سایت، آمادهٔ انتشار.
+                      هر چه داخل این پوشه است را در ریشهٔ هاست بگذارید (خودِ پوشه را نه).
+                      نشانی اصلی انگلیسی است و فارسی در /fa/ باز می‌شود.
+                      سایت باید روی هاست یا سرور باز شود. اگر index.html را مستقیم
+                      از روی کامپیوتر باز کنید، پیوندهای صفحه‌ها کار نمی‌کنند.
+
+  source/             فایل‌های سازندهٔ سایت، برای برنامه‌نویس.
+                      با node site/build.mjs دوباره ساخته می‌شود (Node نسخهٔ ۱۸ به بالا،
+                      بدون هیچ وابستگی). توضیح کامل در source/site/README.md است.
+
+پیش از انتشار، این‌ها هنوز موقت‌اند
+
+  ایمیل        ‎hello@jostujoo.studio‎ فقط جانگهدار است.
+               جای تغییر: EMAIL در source/site/src/pages.mjs
+  دامنه        ‎https://jostujoo.studio‎ در برچسب‌های اشتراک‌گذاری جانگهدار است.
+               جای تغییر: SITE_URL در source/site/build.mjs
+  شوریل        ویدیوی صفحهٔ اول از عکس ساخته شده، نه از فیلم‌های واقعی.
+  کارها        ده کار صفحهٔ «کارها» قاب نمونه‌اند.
+  فرم تماس     هنوز به جایی وصل نیست و چیزی نمی‌فرستد. خودش این را به بازدیدکننده می‌گوید.
+  شبکه‌ها      نشانی ‎@jostujoo‎ جانگهدار است.
+
+بعد از هر تغییر، سایت را دوباره بسازید و محتوای source/site/dist را بارگذاری کنید.
+
+فونت‌ها از Google Fonts خوانده می‌شوند، پس بازدیدکننده برای دیدن فونت درست
+باید به آن دسترسی داشته باشد.
+
+
+ENGLISH
+=======
+
+  ready-to-upload/    The website itself, ready to publish.
+                      Put everything inside this folder at the root of the host
+                      (not the folder itself). The main address is English and
+                      Persian opens at /fa/.
+                      It has to be opened from a host or a server. If you open
+                      index.html straight from a computer, the links between
+                      pages will not work.
+
+  source/             The files that build the site, for a developer.
+                      "node site/build.mjs" rebuilds it (Node 18 or later, no
+                      dependencies). The full guide is source/site/README.md.
+
+Still placeholders, to change before it goes public
+
+  Email        hello@jostujoo.studio is a placeholder.
+               Change EMAIL in source/site/src/pages.mjs
+  Domain       https://jostujoo.studio in the sharing tags is a placeholder.
+               Change SITE_URL in source/site/build.mjs
+  Reel         The film on the first page is cut from stills, not from real films.
+  Work         The ten films on the Work page are sample frames.
+  Contact      The form is not connected to anything yet and sends nothing.
+               It tells the visitor so.
+  Handles      @jostujoo is a placeholder.
+
+After any change, build the site again and upload what is inside source/site/dist.
+
+The fonts are loaded from Google Fonts, so a visitor needs to reach it to see
+the right letters.
